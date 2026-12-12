@@ -67,11 +67,14 @@ namespace KScript.Callable
             object[] args = argList.Select(ast => ast.Evaluate(callerEnv)).ToArray();
             //进入调用堆栈
             Debugger.PushFunc(this);
-            //执行方法体
-            object result = result = Invoke(callerEnv, args);
-            //从调用堆栈中移除
-            Debugger.PopFunc();
-            return result;
+            try
+            {
+                return Invoke(callerEnv, args);
+            }
+            finally
+            {
+                Debugger.PopFunc();
+            }
         }
 
         /// <summary>
@@ -108,6 +111,16 @@ namespace KScript.Callable
                 return ConvertRet(result);
             }
 
+            catch (TargetInvocationException exc) when (exc.InnerException is OperationCanceledException)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exc.InnerException).Throw();
+                throw;
+            }
+            catch (TargetInvocationException exc) when (exc.InnerException is KException)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exc.InnerException).Throw();
+                throw;
+            }
             catch (Exception exc)
             {
                 throw new KException($"bad native function call: {Name}" +
@@ -159,7 +172,7 @@ namespace KScript.Callable
     {
         public static readonly int POS_OF_VARLEN = 10;
         private NativeFunc[] functions = new NativeFunc[11];
-        public virtual bool IsOLFuncSet => true;
+        public override bool IsOLFuncSet => true;
 
         public override IFunction this[int i]
         {

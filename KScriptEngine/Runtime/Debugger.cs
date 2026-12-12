@@ -22,6 +22,10 @@ namespace KScript.Runtime
     /// </summary>
     public static class Debugger
     {
+        private static readonly object pauseLock = new object();
+        private static bool paused;
+        private static volatile bool stopRequested;
+
         public static Thread TCProgram { get; set; }
         public static Environment VarTable { get; set; }
 
@@ -56,6 +60,9 @@ namespace KScript.Runtime
 
         public static void Run(HashSet<int> breakPoints, ThreadStart actions)
         {
+            if (TCProgram?.IsAlive == true)
+                throw new InvalidOperationException("A debug session is already running.");
+            stopRequested = false;
             CallStack.Clear();
             
             WillStepOver = false;
@@ -64,7 +71,11 @@ namespace KScript.Runtime
             CurrLineNo = 0;
             //注意,此变量引用的是text的变量
             BreakPoints = breakPoints;
-            TCProgram = new Thread(actions);
+            TCProgram = new Thread(() =>
+            {
+                try { actions(); }
+                catch (OperationCanceledException) when (stopRequested) { }
+            });
             TCProgram.Start();
         }
 
@@ -75,12 +86,12 @@ namespace KScript.Runtime
             //更新回调
             //2017-10-23 18:04:34 新增了&& DebuggingStackLevel == StackLevel
             if (Debugging && DebuggingStackLevel == StackLevel)
-                OnUpdate(lineNo, env);
+                OnUpdate?.Invoke(lineNo, env);
         }
 
         public static void PushFunc(IFunction funcInfo)
         {
-            if (DebuggingStackLevel <= 1024)
+            if (StackLevel < 256)
             {
                 CallStack.Push(funcInfo);
                 if (WillStepIn)
@@ -98,61 +109,67 @@ namespace KScript.Runtime
             CallStack.Pop();
         }
 
+        internal static void CheckStop()
+        {
+            if (stopRequested && Thread.CurrentThread == TCProgram)
+                throw new OperationCanceledException();
+        }
+
         public static void TrySuspend()
         {
-            //如果击中断点,则进入步入模式,并更新当前调试层
-            if (Hitted)
+            if (Thread.CurrentThread != TCProgram)
+                return;
+
+            lock (pauseLock)
             {
-                WillStepOver = true;
-                WillStepIn = false;
-                DebuggingStackLevel = StackLevel;
-                Debugging = true;
-                OnUpdate(CurrLineNo, VarTable);
+                CheckStop();
+                if (Hitted)
+                {
+                    WillStepOver = true;
+                    WillStepIn = false;
+                    DebuggingStackLevel = StackLevel;
+                    Debugging = true;
+                }
+                else if (WillStepIn)
+                    DebuggingStackLevel = StackLevel;
+
+                paused = WillStepIn || WillStepOver && DebuggingStackLevel == StackLevel;
             }
-            //如果期望步入,则更新当前调试层(变为下一层/不变(无函数可步入))
-            else if (WillStepIn)
-                DebuggingStackLevel = StackLevel;
-            //尝试挂起执行脚本的线程
-            if (WillStepOver && DebuggingStackLevel == StackLevel || WillStepIn)
-                TCProgram.Suspend();
+            if (!paused)
+                return;
+            OnUpdate?.Invoke(CurrLineNo, VarTable);
+            lock (pauseLock)
+            {
+                while (paused && !stopRequested)
+                    Monitor.Wait(pauseLock);
+                paused = false;
+                CheckStop();
+            }
         }
 
         public static void Continue(DebugActions next = DebugActions.StepAllBeforeHit)
         {
-            if (TCProgram?.ThreadState == ThreadState.Suspended)
+            lock (pauseLock)
             {
-                TCProgram.Resume();
-                if (next == DebugActions.StepOver)
-                {
-                    WillStepOver = true;
-                    WillStepIn = false;
-                    //DebuggingStackLevel = StackLevel;
-                }
-                else if (next == DebugActions.StepAllBeforeHit)
-                {
-                    WillStepOver = false;
-                    WillStepIn = false;
-                    Debugging = false;
-                }
-                else if (next == DebugActions.StepIn)
-                {
-                    WillStepOver = false;
-                    WillStepIn = true;
-                }
-                else if (next == DebugActions.StepReturn)
-                {
-                    WillStepOver = true;
-                    WillStepIn = false;
+                if (!paused)
+                    return;
+                WillStepIn = next == DebugActions.StepIn;
+                WillStepOver = next == DebugActions.StepOver || next == DebugActions.StepReturn;
+                Debugging = next != DebugActions.StepAllBeforeHit;
+                if (next == DebugActions.StepReturn)
                     DebuggingStackLevel--;
-                }
+                paused = false;
+                Monitor.PulseAll(pauseLock);
             }
         }
 
         public static void Stop()
         {
-            Continue();
-            if (TCProgram?.ThreadState != ThreadState.Aborted)
-                TCProgram?.Abort();
+            lock (pauseLock)
+            {
+                stopRequested = true;
+                Monitor.PulseAll(pauseLock);
+            }
         }
     }
 }

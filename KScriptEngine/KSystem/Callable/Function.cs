@@ -122,13 +122,20 @@ namespace KScript.Callable
             //添加隐含对象
             //newEnv.PutInside("args", )
             //进入调用堆栈
-            Debugger.PushFunc(this);    //$"{Name} {Parameters}"
-            //执行方法体
-            object result = Body.Evaluate(newEnv);
-            //从调用堆栈中移除
-            Debugger.PopFunc();
-            //获取临时作用域返回的值并传递到上层
-            return result is InstToken ? ((InstToken)result).Arg : result;
+            Debugger.PushFunc(this);
+            try
+            {
+                object result = Body.Evaluate(newEnv);
+                if (!(result is InstToken token))
+                    return result;
+                if (token.Inst == InstToken.RETURN)
+                    return token.Arg;
+                throw new KException($"'{token.Inst}' requires an enclosing loop.", Debugger.CurrLineNo);
+            }
+            finally
+            {
+                Debugger.PopFunc();
+            }
         }
 
         /// <summary>

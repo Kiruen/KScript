@@ -129,9 +129,7 @@ namespace KScript
 
             //简单的语句只有放在前面,才能保证不被复杂语句抢先分析
             //定义一条简单语句或空语句(带分号)
-            simple = rule0().Or(declaration,
-                        rule(typeof(PrimaryExpr)).Ast(expr),
-                        rule0().Rep(rule0().Sep(";")));
+            simple = rule0().Or(declaration, rule(typeof(PrimaryExpr)).Ast(expr));
 
 
             //定义程序段,可以是可嵌套的含程序体的语法，也可以是单条语句
@@ -161,9 +159,10 @@ namespace KScript
                     , rule(typeof(ExceptionStmnt)).Sep("try")
                      .Ast(block).Sep("catch").Maybe(rule0().Sep("(")
                      .AddId(reserved).Sep(")")).Ast(block)
+                    , rule(typeof(NullStmnt)).Sep(";")
                     , simple);
 
-            program = rule0().Or(statement, rule(typeof(NullStmnt)))
+            program = rule0().Ast(statement)
                        .Rep(rule0().Sep(";", Token.EOL));
             //main = rule0().Sep("program").Sep("{")
             //                        .Ast(program).Sep("}");

@@ -23,49 +23,27 @@ namespace KScript.AST
 
         public override object Evaluate(Environment env)
         {
-            object result = 0;
-            int stackLevel = 0;
-            //循环语句私有的作用域(注意与代码块的独立作用域加以区分),保存一些状态变量
-            Environment inner = new NestedEnv(env);
-            //获取要迭代的集合的迭代器
-            var enumObj = Enumrator.Evaluate(env);
-            //剥开KObject的包装,获取最原始的数据集合
-            while (!(enumObj is IEnumerable<object>) && enumObj is KObject)
-            {
-                enumObj = Arguments.Call((enumObj as KObject).Read<IFunction>("iterator"), env);
-            }
-            //if (enumObj == null)
-            //    throw new KException("Type error: iterator ", LineNo);
+            var inner = new NestedEnv(env);
+            var value = Enumrator.Evaluate(env);
+            while (!(value is IEnumerable<object>) && value is KObject wrapper)
+                value = Arguments.Call(wrapper.Read<IFunction>("iterator"), env);
 
-            var collection = enumObj as IEnumerable<object>;
-            var enumrator = collection.GetEnumerator();
-            //初始化当前的集合元素(启动状态机),并向环境中置初值
-            enumrator.MoveNext();
-            inner.PutInside(Status, enumrator.Current);
-            while (stackLevel++ < STACK_MAXLEVEL)
+            if (!(value is IEnumerable<object> collection))
+                throw new KException("Value is not iterable.", Enumrator.LineNo);
+
+            foreach (object item in collection)
             {
-                if (result is InstToken)
+                Runtime.Debugger.CheckStop();
+                inner.PutInside(Status, item);
+                if (Body.Evaluate(inner) is InstToken token)
                 {
-                    InstToken token = (InstToken)result;
                     if (token.Inst == InstToken.BREAK)
                         return null;
-                    else if (token.Inst == InstToken.CONTINUE)
-                    {
-                        result = null; //清空result,进行新一次循环
-                        continue;
-                    }
-                    else if (token.Inst == InstToken.RETURN)
+                    if (token.Inst == InstToken.RETURN)
                         return token;
                 }
-                //改变状态
-                else
-                {
-                    result = Body.Evaluate(inner);
-                    if (!enumrator.MoveNext()) return null;
-                    else inner.Put(Status, enumrator.Current);
-                }
             }
-            throw new KException("Stack overflow!", LineNo);
+            return null;
         }
 
         public override string ToString()

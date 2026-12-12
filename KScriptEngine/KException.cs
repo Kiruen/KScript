@@ -11,10 +11,15 @@ namespace KScript
     {
         public int Location { get; set; }
 
-        public KException(string msg, int loc) 
-            : base("Runtime error: " + msg + "\r\nAt line: " + loc)
+        public string Detail { get; }
+
+        public KException(string msg, int loc) : this(msg, loc, (Exception)null) { }
+
+        public KException(string msg, int loc, Exception inner)
+            : base("Runtime error: " + msg + "\r\nAt line: " + loc, inner)
         {
             Location = loc;
+            Detail = msg;
         }
 
         public KException(string msg, object arg, int loc) 
@@ -24,17 +29,25 @@ namespace KScript
 
     public class ParseException : Exception
     {
+        public int Line { get; internal set; }
+        public int Column { get; }
+        public bool AtEndOfInput { get; }
+
         public ParseException(Token t) : this("", t)
         { }
         public ParseException(string msg, Token t)
-            : base("syntax error around " + location(t) + ". " + msg)
-        { }
+            : base("Unexpected " + location(t) + "." + (msg.Length == 0 ? "" : " " + msg))
+        {
+            Line = t.LineNo;
+            Column = t.Column;
+            AtEndOfInput = t == Token.EOF;
+        }
         private static string location(Token t)
         {
             if (t == Token.EOF)
-                return "the last line";
+                return "end of input";
             else
-                return "\"" + t.Text + "\" at line " + t.LineNo;
+                return "'" + t.Text + "'";
         }
         public ParseException(IOException e) : base(e.Message)
         { }

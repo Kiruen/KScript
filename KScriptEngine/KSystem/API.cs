@@ -66,7 +66,8 @@ namespace KScript.KSystem
         {
             //return Interaction.InputBox("Console Input");
             //return KStdInputStream.ReadLine();
-            return KConsole.ReadLine();
+            string line = KConsole.ReadLine();
+            return line == null ? null : (KString)line;
         }
 
         [MemberMap("clear", MapModifier.Static, MapType.Method)]
@@ -78,17 +79,9 @@ namespace KScript.KSystem
         [MemberMap("eval", MapModifier.Static, MapType.Method)]
         public static object Eval(KString code)
         {
-            Lexer lexer = new Lexer(code);
-            Environment env = new NestedEnv();
-            BasicParser parser = new BasicParser();
-            object result = null;
-            while (lexer.Peek(0) != Token.EOF)
-            {
-                ASTree ast = parser.Parse(lexer);
-                if (!(ast is NullStmnt))
-                    result = ast.Evaluate(env);
-            }
-            return result;
+            var env = new NestedEnv();
+            EngineInitor.Initial(env);
+            return new Evaluator(code).ExecuteWithNone(env);
         }
 
         [MemberMap("currentTime", MapModifier.Static, MapType.Method)]
@@ -113,7 +106,24 @@ namespace KScript.KSystem
         [MemberMap("toNumber", MapModifier.Static, MapType.Method)]
         public static double ToNumber(object val)
         {
-            return double.Parse(val.ToString());
+            if (val is double number)
+                return number;
+            return double.Parse(KUtil.ToString(val), System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        [MemberMap("len", MapModifier.Static, MapType.Method)]
+        public static double Length(object value)
+        {
+            switch (value)
+            {
+                case KString str: return str.Length;
+                case KList list: return list.Count;
+                case KTuple tuple: return tuple.Count;
+                case KSet set: return set.Count;
+                case KDict dict: return dict.Count;
+                case Array array: return array.Length;
+                default: throw new KException("len expects a string or a sized collection.", Runtime.Debugger.CurrLineNo);
+            }
         }
 
         //类型检测函数

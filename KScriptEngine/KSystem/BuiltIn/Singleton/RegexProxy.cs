@@ -15,7 +15,7 @@ namespace KScript.KSystem
         public static double Test(KString text, KString pattern)
         {
             var match = Regex.Match(text, pattern);
-            return Convert.ToDouble(match != null && match.Length == text.Length);
+            return Convert.ToDouble(match.Success && match.Length == text.Length);
         }
 
         public static double Test(KString text, KRegex pattern)

@@ -32,6 +32,8 @@ namespace KScript
         public void InsertLastCode(string script, bool clean = true)
         {
             InsertCode(script);
+            program = null;
+            syntaxError = null;
             lexer = new Lexer(scriptTemp.ToString());
             lexer.ReadAll();
             if (clean)

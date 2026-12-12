@@ -60,11 +60,15 @@ namespace KScript
             EngineInitor.Initial(execEnv);
             if(isMain)
                 execEnv.PutInside("main", new KNameSpace("main", execEnv));
-            object result = ExecuteWithNone(execEnv);
-            //清空类信息缓存
-            if(cleanClass)
-                ClassLoader.Clear();
-            return result;
+            try
+            {
+                return ExecuteWithNone(execEnv);
+            }
+            finally
+            {
+                if (cleanClass)
+                    ClassLoader.Clear();
+            }
         }
 
         /// <summary>
@@ -74,25 +78,97 @@ namespace KScript
         /// <returns></returns>
         public object ExecuteWithNone(Environment env)
         {
+            CheckSyntax();
             object result = null;
             DateTime startTime = DateTime.Now;
-            while (lexer.TokenCount != 0)
+            foreach (ASTree ast in program)
             {
-                ASTree ast = GenAST(lexer);
                 if (!(ast is NullStmnt))
                 {
                     Debugger.UpdateData(ast.LineNo, env);
                     Debugger.TrySuspend();
-                    result = ast.Evaluate(env);
-                    if (result is InstToken)
+                    try
                     {
-                        break;
+                        result = ast.Evaluate(env);
+                        if (result is InstToken token)
+                            throw new KException($"Unexpected '{token.Inst}' outside a valid control-flow context.", Debugger.CurrLineNo);
+                    }
+                    catch (KException ex) when (ex.Location <= 0)
+                    {
+                        int line = Debugger.CurrLineNo > 0 ? Debugger.CurrLineNo : ast.LineNo;
+                        throw new KException(ex.Detail, Math.Max(line, 1), ex);
+                    }
+                    catch (Exception ex) when (ex is ArgumentException || ex is ArithmeticException ||
+                                               ex is InvalidOperationException || ex is InvalidCastException ||
+                                               ex is IndexOutOfRangeException || ex is KeyNotFoundException ||
+                                               ex is NullReferenceException || ex is FormatException ||
+                                               ex is IOException)
+                    {
+                        throw new KException(ex.Message, Debugger.CurrLineNo, ex);
                     }
                 }
             }
             TimeSpan span = DateTime.Now - startTime;
             TimeSpan = span.TotalMilliseconds;
             return result;
+        }
+
+        private List<ASTree> program;
+        private ParseException syntaxError;
+
+        public void CheckSyntax()
+        {
+            if (program != null)
+                return;
+            if (syntaxError != null)
+                throw syntaxError;
+            var parsed = new List<ASTree>();
+            try
+            {
+                while (lexer.TokenCount != 0)
+                {
+                    var ast = GenAST(lexer);
+                    ValidateControlFlow(ast, inFunction: false, inLoop: false);
+                    parsed.Add(ast);
+                }
+                program = parsed;
+            }
+            catch (ParseException ex)
+            {
+                if (ex.Line <= 0)
+                    ex.Line = lexer.LastLine;
+                syntaxError = ex;
+                throw;
+            }
+        }
+
+        private static void ValidateControlFlow(ASTree ast, bool inFunction, bool inLoop)
+        {
+            if (ast is InstExpr instruction)
+            {
+                var token = ((ASTLeaf)instruction[0]).SourceToken;
+                if (instruction.InstName == "return" && !inFunction)
+                    throw new ParseException("'return' requires a function body.", token);
+                if ((instruction.InstName == "break" || instruction.InstName == "continue") && !inLoop)
+                    throw new ParseException($"'{instruction.InstName}' requires a loop body.", token);
+            }
+
+            if (ast is DefStmnt || ast is LambdaExpr)
+            {
+                inFunction = true;
+                inLoop = false;
+            }
+
+            ASTree loopBody = ast switch
+            {
+                WhileStmnt loop => loop.Body,
+                ForStmnt loop => loop.Body,
+                ForeachStmnt loop => loop.Body,
+                _ => null
+            };
+            if (ast is ASTList)
+                foreach (var child in ast.Children)
+                    ValidateControlFlow(child, inFunction, inLoop || child == loopBody);
         }
 
         /// <summary>

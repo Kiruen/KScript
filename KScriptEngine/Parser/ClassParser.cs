@@ -13,7 +13,7 @@ namespace KScript
 
         public ClassParser()
         {
-            member = rule0().Or(def, simple);
+            member = rule0().Or(def, rule(typeof(NullStmnt)).Sep(";"), simple);
             classBody = rule(typeof(ClassBody)).Sep("{").Rep(member).Sep("}");
             classDef = rule(typeof(ClassStmnt)).Sep("class").AddId(reserved)
                 .Option(rule0().Sep(":").AddId(reserved))

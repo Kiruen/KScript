@@ -49,8 +49,7 @@ namespace KScript
             }
             set
             {
-                variables[varName] = varName;
-                //throw new NotImplementedException("未实现环境setter");
+                variables[varName] = value;
             }
         }
 
@@ -114,12 +113,12 @@ namespace KScript
             else if (outerEnv == null)
                 return null;
             else
-                return ((NestedEnv)outerEnv).Where(varName);
+                return outerEnv.Where(varName);
         }
 
         public bool Remove(string name)
         {
-            throw new NotImplementedException();
+            return Where(name)?.RemoveInside(name) ?? false;
         }
 
         public bool RemoveInside(string name)
@@ -380,7 +379,7 @@ namespace KScript
             else
             {
                 if (outer == null) return null;
-                else return outer.Get(varName);
+                else return outer.Get(varName, nest + 1);
             }
         }
 

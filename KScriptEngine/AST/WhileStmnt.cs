@@ -14,34 +14,22 @@ namespace KScript.AST
 
         public override object Evaluate(Environment env)
         {
-            object result = 0;
-            int stackLevel = 0;
-            //循环语句私有的作用域,保存一些状态变量
-            Environment inner = new NestedEnv(env);
-            while (stackLevel++ < STACK_MAXLEVEL)
+            var inner = new NestedEnv(env);
+            while (true)
             {
-                object condiRes = Condition.Evaluate(env);
-                if (!(condiRes is double))
-                    throw new KException("Invalid state variable!", LineNo);
-                else if ((double)condiRes == 0)
+                Runtime.Debugger.CheckStop();
+                if (!(Condition.Evaluate(env) is double condition))
+                    throw new KException("While condition must be a number.", Condition.LineNo);
+                if (condition == 0)
                     return null;
-                else if (result is InstToken)
+                if (Body.Evaluate(inner) is InstToken token)
                 {
-                    InstToken token = (InstToken)result;
                     if (token.Inst == InstToken.BREAK)
                         return null;
-                    else if (token.Inst == InstToken.CONTINUE)
-                    {
-                        result = null; //清空result,进行新一次循环
-                        continue;
-                    }
-                    else if (token.Inst == InstToken.RETURN)
+                    if (token.Inst == InstToken.RETURN)
                         return token;
                 }
-                else
-                    result = Body.Evaluate(inner);
             }
-            throw new KException("Stack overflow!", LineNo);
         }
 
         //子类new 父类引用子类实例时只能访问到父类的方法

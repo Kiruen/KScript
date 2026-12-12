@@ -28,9 +28,9 @@ namespace KScript.AST
         {
             try
             {
-                Try.Evaluate(env);
+                return Try.Evaluate(env) is InstToken token ? token : null;
             }
-            catch(Exception exc)
+            catch (Exception exc) when (!(exc is OperationCanceledException))
             {
                 Environment inner = new NestedEnv(env);
                 //包装异常对象
@@ -41,9 +41,8 @@ namespace KScript.AST
                 {
                     inner.PutInside((ExcVar as ASTLeaf).Text , excObj);
                 }
-                Catch.Evaluate(inner);
+                return Catch.Evaluate(inner) is InstToken token ? token : null;
             }
-            return null;
         }
     }
 }

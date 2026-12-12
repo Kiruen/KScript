@@ -10,6 +10,7 @@ namespace KScript.AST
         private static List<ASTree> Empty = new List<ASTree>();
 
         protected Token Token { get; private set; }
+        internal Token SourceToken => Token;
         public string Text
         {
             get { return Token.Text; }

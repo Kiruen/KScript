@@ -174,6 +174,12 @@ namespace KScript
             return this;
         }
 
+        internal Parser OptionOnSameLine(Parser p)
+        {
+            elements.Add(new Repeat(p, true, sameLine: true));
+            return this;
+        }
+
         /// <summary>
         /// Option的升级版,当未匹配时,提供一个占位符
         /// </summary>
@@ -226,10 +232,17 @@ namespace KScript
         {
             protected Parser parser;
             protected bool onlyOnce;
-            public Repeat(Parser p, bool once) { parser = p; onlyOnce = once; }
+            private readonly bool sameLine;
+            public Repeat(Parser p, bool once) : this(p, once, false) { }
+            internal Repeat(Parser p, bool once, bool sameLine)
+            {
+                parser = p;
+                onlyOnce = once;
+                this.sameLine = sameLine;
+            }
             public override void Parse(Lexer lexer, List<ASTree> res)
             {
-                while (parser.Match(lexer))
+                while (Match(lexer))
                 {
                     //之前分析函数调用语句时没有
                     ASTree ast = parser.Parse(lexer);
@@ -238,7 +251,7 @@ namespace KScript
                     //②原版Java代码的glounj拓展类(包含一些仅含有根结点的ASTList)
                     //这样的移植可能存在隐患,拓展时应予以重点维护
                     if (!(ast is ASTList) || ast.ChildrenCount > 0 
-                       || ast is Arguments)
+                       || ast is Arguments || ast is BlockStmnt)
                         res.Add(ast);
                     if (onlyOnce) break;
                 }
@@ -246,7 +259,7 @@ namespace KScript
 
             public override bool Match(Lexer lexer)
             {
-                return parser.Match(lexer);
+                return (!sameLine || lexer.Peek(0).LineNo == lexer.LastTokenLine) && parser.Match(lexer);
             }
         }
 
@@ -274,7 +287,7 @@ namespace KScript
                 }
                 //没有匹配到任何模式终结符
                 if (patterns.Count > 0)
-                    throw new ParseException("Patterns all failed: " + patterns.ElementAt(0) + " is expected.", token);
+                    throw new ParseException("Expected " + string.Join(" or ", patterns.Select(p => "'" + p + "'")) + ".", token);
                 else
                     throw new ParseException(token);
             }

@@ -1,6 +1,7 @@
 ﻿using KScript.Runtime;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -12,6 +13,7 @@ namespace KScript
         public static readonly Token EOF = new PartiToken("EOF");  //一定不能用正常单词实例化一个特殊单词字符
         public static readonly string EOL = "\\n";  //";";
 	    public int LineNo { set; get; }
+        public int Column { get; internal set; }
         public virtual double Number { get { throw new KException("not a number token.", Debugger.CurrLineNo); } }
         public virtual string Text { get; }
 
@@ -49,7 +51,7 @@ namespace KScript
         {
             var val = value.ToString();
             if (isDec)
-                numValue = Convert.ToDouble(val);
+                numValue = double.Parse(val, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
             else
             {
                 int radix = radixMap[val[1]];

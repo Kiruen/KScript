@@ -15,7 +15,7 @@ namespace KScript
         "|([0O][xobXOB][\\da-fA-F]+)" +
         "|(\\.\\d+|[0-9]+(\\.[0-9]+)?)" +
         "|((\"|')(\\\\\\7|\\\\\\\\|\\\\n|\\\\r|\\\\t|[^\\7])*?\\7)" +
-        "|(true|false)" +
+        "|(true\\b|false\\b)" +
         "|(in\\b|is\\b|not\\b|or\\b|and\\b)" +
         "|([A-Z_a-z\u4e00-\u9fa5][A-Z_a-z0-9\u4e00-\u9fa5]*)" +
         "|(\\.\\.\\.|\\*\\*=|>>=|<<=|!=|==|<=|>=|<<|>>|\\*\\*|&&|\\|\\||\\+=|-=|\\*=|/=|\\%=|&=|\\|=|\\^=|=>|::|\\p{P}|\\p{S})" + 
@@ -41,6 +41,7 @@ namespace KScript
 
         public bool HasMore { set; private get; }
         public int TokenCount { get { return tokens.Count; } }
+        internal int LastTokenLine { get; private set; }
         public string Script { get; private set; }
 
         private StringReader reader;
@@ -76,7 +77,9 @@ namespace KScript
                 //Token token = tokens[0];
                 //tokens.RemoveAt(0);
                 //return token;
-                return tokens.Dequeue();
+                var token = tokens.Dequeue();
+                LastTokenLine = token.LineNo;
+                return token;
             }
             else
                 return Token.EOF;
@@ -134,6 +137,7 @@ namespace KScript
         }
 
         int currentLineNo = 0;
+        internal int LastLine => System.Math.Max(currentLineNo, 1);
         /// <summary>
         /// 由字符流中获取一行代码(可能读取一段多行注释)
         /// </summary>
@@ -149,6 +153,8 @@ namespace KScript
                     while (!line.TrimEnd().EndsWith("*/"))
                     {
                         line = reader.ReadLine();
+                        if (line == null)
+                            throw new ParseException("Unterminated block comment.", Token.EOF) { Line = currentLineNo };
                         currentLineNo++;
                     }
                     ReadLine();
@@ -156,7 +162,22 @@ namespace KScript
                 }
                 MatchCollection matcher = regex.Matches(line);
                 foreach (Match match in matcher)
-                    AddToken(currentLineNo, match);
+                {
+                    try
+                    {
+                        AddToken(currentLineNo, match);
+                    }
+                    catch (System.FormatException)
+                    {
+                        throw new ParseException("Invalid numeric literal.", new SymToken(currentLineNo, match.Value.Trim()) { Column = match.Index + 1 });
+                    }
+                    catch (System.OverflowException)
+                    {
+                        throw new ParseException("Numeric literal out of range.", new SymToken(currentLineNo, match.Value.Trim()) { Column = match.Index + 1 });
+                    }
+                    if (match.Length == 0 && match.Index < line.Length)
+                        throw new ParseException("Invalid character.", new SymToken(currentLineNo, line[match.Index].ToString()) { Column = match.Index + 1 });
+                }
                 //tokens.Enqueue(new SymToken(lineNo, Token.EOL));
             }
             //读到的单词是空的,说明词法分析已结束
@@ -194,6 +215,9 @@ namespace KScript
                     else
                         token = new SymToken(lineNo, val);
                     //tokens.Add(token);
+                    token.Column = match.Groups[1].Index + 1;
+                    if (val == "\"" || val == "'")
+                        throw new ParseException("Unterminated string literal.", token);
                     tokens.Enqueue(token);
                 }
             }

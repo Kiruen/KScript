@@ -1,5 +1,22 @@
 # KScript
 
+## 构建与运行
+
+使用 Windows 上的 .NET 10 SDK。在仓库根目录执行：
+
+```powershell
+dotnet build -c Release
+dotnet run --project KScript.Cli -- examples/sum.ks
+dotnet run --project KScript.Cli -- --check examples/sum.ks
+dotnet run --project KScript.Cli -- -e "print(6 * 7)"
+dotnet run --project KScript.Cli -- --repl
+dotnet run --project KScript.Tests -c Release
+```
+
+示例脚本输出 `6 12`。REPL 保留变量和函数，支持多行代码块、`:cancel` 和 `:quit`。回归测试失败时返回非零退出码。
+
+核心语义与诊断见[语言规范](docs/language.md)，可调用函数见[标准库参考](docs/stdlib.md)。
+
 ## 基本介绍
 此项目为本人从大二下学期开始写的一门基于C#的解释型脚本语言
 经过近半年不懈的努力,不仅实现了一门编程语言的基本功能,还效仿其它语言增加了一些便利的特性。

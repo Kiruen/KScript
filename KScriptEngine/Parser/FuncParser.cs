@@ -51,7 +51,7 @@ namespace KScript
                 //之前的顺序:expr, block。
                 .Sep("=>").Or(block, expr)  
                 ));
-            simple.Option(args).Rep(rule0().Sep(";"));      //函数调用语句可不加括号
+            simple.OptionOnSameLine(args).Rep(rule0().Sep(";"));
             program.InsertChoice(def);
         }
     }
