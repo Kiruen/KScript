@@ -28,6 +28,21 @@ var cases = new (string Name, string Code, double Expected)[]
     ("parenthesized calls accept multiline arguments", "len(\n[1,2]\n)", 2),
     ("eval uses the full KScript parser and library", "eval('len([1,2])')", 2),
     ("regex mismatch on empty input", "Regex.test('', 'a')", 0),
+    ("legacy implicit call", "len 'hi'", 2),
+    ("legacy arrow form", "var f=$x,y=>x+y;f(2,3)", 5),
+    ("delimited trailing commas", "def sum(a,b,){a+b} sum([1,][0],2,)", 3),
+    ("nested named recursive closure", "def make(k){def f(n){if n==0 {return k} else {return 1+f(n-1)}} return f} make(5)(3)", 8),
+    ("variadic parameter and trailing comma", "def size(head,*rest,){head+len(rest)} size(3,10,20)", 5),
+    ("match with range, multiple labels and default", "def f(x){match x when #[1,3) when 5 {return 1} default {return 0}} f(2)+f(5)+f(3)", 2),
+    ("nested delimiters and dictionary values with logical operators", "var d={'x': 0||1, 'y': [[], [4,],],}; d['x']+d['y'][1][0]", 5),
+    ("colon remains an operator in grouped dictionary keys", "len({('x':1): 'value'})", 1),
+    ("conditional short circuit", "(1 ? 7 : undefined)+(0 ? undefined : 2)", 9),
+    ("conditional associates right", "1 ? 0 : 1 ? 42 : 99", 0),
+    ("conditional nested in true branch", "1 ? 0 ? 7 : 42 : 99", 42),
+    ("conditional in dictionary value", "{'x': 0 ? undefined : 8}['x']", 8),
+    ("legacy conditional with a tuple operand", "var arms=tup(3,8); 0 ? arms", 8),
+    ("conditional inside a set", "len({1 ? 5 : 6, 5})", 1),
+    ("operator binding and associativity", "var a=0,b=0; a=b=2**3**2; a+b", 128),
 };
 
 var failures = 0;
@@ -65,6 +80,49 @@ Test("syntax errors do not partially execute", () =>
     var env = new NestedEnv();
     Throws<ParseException>(() => new Evaluator("var x=1; if 1 {").ExecuteWithNone(env), e => e.AtEndOfInput);
     Equal(false, env.Contains("x"));
+});
+Test("lookahead preserves token order", () =>
+{
+    var lexer = new Lexer("alpha+beta");
+    Equal("+", lexer.Peek(1).Text);
+    Equal("alpha", lexer.Read().Text);
+    Equal("beta", lexer.Peek(1).Text);
+});
+Test("missing argument separator points to the next argument", () =>
+    Throws<ParseException>(() => Run("print(1 2)"), e => e.Column == 9 && e.Message.Contains("Expected ','")));
+Test("mismatched list delimiter points to the offending token", () =>
+    Throws<ParseException>(() => Run("print([1,2))"), e => e.Column == 11 && !e.AtEndOfInput));
+Test("missing conditional false branch is incomplete input", () =>
+    Throws<ParseException>(() => Run("1 ? 42 :"), e => e.AtEndOfInput));
+Test("trailing comma before a missing close remains incomplete input", () =>
+    Throws<ParseException>(() => Run("def f(*args,"), e => e.AtEndOfInput));
+Test("duplicate parameter points to the repeated name", () =>
+    Throws<ParseException>(() => Run("def f(a,a) {}"), e => e.Column == 9 && e.Message.Contains("Duplicate parameter")));
+Test("variadic parameter must be last", () =>
+    Throws<ParseException>(() => Run("def f(*a,b) {}"), e => e.Message.Contains("variadic parameter must be last")));
+Test("mixed set and dictionary entries are a syntax error", () =>
+    Throws<ParseException>(() => Run("{'x':1, 2}"), e => e.Column == 9 && e.Message.Contains("key-value pairs")));
+Test("deeply nested syntax reports a syntax error", () =>
+    Throws<ParseException>(() => Run(new string('(', 256) + "1" + new string(')', 256)),
+        e => e.Message.Contains("Syntax nesting exceeds")));
+Test("statement-only control flow is rejected inside an argument", () =>
+    Throws<ParseException>(() => Run("def f(){print(return 1)}"), e => e.Message.Contains("Expected an expression")));
+Test("nested named function does not leak to the containing top level", () =>
+    Throws<KException>(() => Run("def outer(){def inner(){1} inner()} outer(); inner()"),
+        e => e.Detail.Contains("inner")));
+Test("selective import handles more than one name", () =>
+{
+    string file = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.ks");
+    try
+    {
+        File.WriteAllText(file, "var first=10, second=32");
+        string scriptPath = file.Replace('\\', '/').Replace("'", "\\'");
+        Equal(42D, Run($"using '{scriptPath}': first, second; first+second"));
+    }
+    finally
+    {
+        File.Delete(file);
+    }
 });
 Test("decimal literals and conversion are culture independent", () =>
 {

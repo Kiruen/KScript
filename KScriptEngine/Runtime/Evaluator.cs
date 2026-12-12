@@ -15,7 +15,6 @@ namespace KScript
 {
     public partial class Evaluator
     {
-        private static BasicParser parser = new ArrayParser();
         private Environment execEnv { get; set; }
 
         private Lexer lexer;
@@ -125,9 +124,10 @@ namespace KScript
             var parsed = new List<ASTree>();
             try
             {
-                while (lexer.TokenCount != 0)
+                var parser = new SyntaxParser(lexer);
+                while (lexer.Peek(0) != Token.EOF)
                 {
-                    var ast = GenAST(lexer);
+                    var ast = parser.ParseStatement();
                     ValidateControlFlow(ast, inFunction: false, inLoop: false);
                     parsed.Add(ast);
                 }
@@ -178,7 +178,7 @@ namespace KScript
         /// <returns></returns>
         public static ASTree GenAST(Lexer lexer)
         {
-            return parser.Parse(lexer);
+            return new SyntaxParser(lexer).ParseStatement();
         }
     }
 }

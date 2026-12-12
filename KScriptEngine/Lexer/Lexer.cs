@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -97,8 +98,9 @@ namespace KScript
 
         public Token Peek(int i)
         {
+            System.ArgumentOutOfRangeException.ThrowIfNegative(i);
             if (FillQueue(i))
-                return tokens.Peek(); // tokens[i]
+                return i == 0 ? tokens.Peek() : tokens.ElementAt(i);
             else
                 return Token.EOF;
         }

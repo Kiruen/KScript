@@ -8,6 +8,7 @@ namespace KScript.AST
     public class ASTList : ASTree
     {
         protected List<ASTree> children;
+        internal Token StartToken { get; set; }
         public ASTList(List<ASTree> list) { children = list; }
         public override int ChildrenCount
         {
@@ -18,6 +19,8 @@ namespace KScript.AST
         {
             get
             {
+                if (StartToken != null)
+                    return StartToken.LineNo;
                 foreach(ASTree ast in children)
                 {
                     int no = ast.LineNo;

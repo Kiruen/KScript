@@ -22,7 +22,7 @@ namespace KScript.AST
             InstName = (list[0] as ASTLeaf).Text;
             //添加指令(针对using)的附属参数表
             if(list.Count >= 3)
-                DeputyArg = ASTList.MakeList(list[2]);
+                DeputyArg = list[2] as ASTList ?? ASTList.MakeList(list[2]);
         }
 
         public override object Evaluate(Environment env)
