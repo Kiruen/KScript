@@ -32,6 +32,7 @@ namespace KScript
         protected Dictionary<string, object> variables 
                     = new Dictionary<string, object>(8);
         protected Environment outerEnv;
+        internal Environment Outer => outerEnv;
 
         public string[] Names
         {

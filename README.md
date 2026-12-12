@@ -2,6 +2,12 @@
 
 ## 构建与运行
 
+### KsIDE 与字节码
+
+在仓库根目录执行 `dotnet run --project KsIDE -c Release`，打开 [KsIDE](http://127.0.0.1:5186)。内置示例可直接运行、设断点或逐条执行 VM 指令。[工作台和字节码指南](docs/workbench.md)
+
+### 命令行
+
 使用 Windows 上的 .NET 10 SDK。在仓库根目录执行：
 
 ```powershell

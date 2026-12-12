@@ -1,4 +1,5 @@
 using KScript;
+using KScript.Bytecode;
 using KScript.Runtime;
 
 if (args.Length > 0 && args[0] == "--language")
@@ -161,6 +162,61 @@ Test("debugger resumes at a breakpoint on .NET", () =>
         Debugger.TCProgram.Join(TimeSpan.FromSeconds(3));
         Debugger.OnUpdate = null;
     }
+});
+
+foreach (var (name, source) in new (string, string)[]
+{
+    ("arithmetic", "7 + 2 * (9 - 3)"),
+    ("short circuit", "0 && absent || 1 ? 5 : absent"),
+    ("scope shadow", "var x=4; if 1 {var x=90;x+=2} x"),
+    ("nested loop branches", "var n=0;for(var i=0;i<5;i+=1){if i==1 {continue} if i==4 {break} n+=i} n"),
+    ("continue unwinds nested blocks", "var n=0;for(var i=0;i<3;i+=1){if i<2 {if 1 {continue}} n+=i} n"),
+    ("empty for clauses", "var n=4;for(;;){n+=2;break} n"),
+    ("empty foreach", "var n=0;foreach(x in []){n+=1} n"),
+    ("nested iterators", "var n=0;foreach(a in [1,2]){foreach(b in [2,3]){n+=a*b}} n"),
+    ("return closes iterators", "def first(){foreach(x in [1,2,3]){return x} 0} first()"),
+    ("lexical closures", "def make(n){return func(){n+=1;n}} var first=make(1),second=make(10);first()+first()*second()"),
+    ("recursive calls", "def fib(n){return n<2 ? n : fib(n-1)+fib(n-2)} fib(9)"),
+    ("variadic calls", "def f(a,*rest){a+len(rest)} f(10,12,13)"),
+    ("source-ordered host arguments", "var xs=[2,3];len(xs)+toNumber('40')"),
+    ("collection values", "var d={'a':[1,2],'b':[]};d['a'][1]+len(d['b'])"),
+    ("multi-label match", "match 5 when 1 when 5 {7} default {9}"),
+    ("range match", "match 4 when #[2,5) {7} default {9}"),
+    ("regex match", "match 'abc' when /'a.c' {7} default {9}"),
+    ("match null", "match null default {9}")
+})
+{
+    Test($"VM matches AST: {name}", () =>
+    {
+        using var vm = new VirtualMachine(BytecodeProgram.Compile(source));
+        Equal(Run(source), vm.Run());
+    });
+}
+Test("VM disassembly compiles strings without initializing the runtime", () =>
+{
+    var rows = BytecodeProgram.Compile("'hello'").Disassemble();
+    Equal("String", rows[0].Operation);
+    Equal("\"hello\"", rows[0].Operand);
+});
+Test("VM exposes live instruction and call frames", () =>
+{
+    using var vm = new VirtualMachine(BytecodeProgram.Compile("def f(n){n+1} f(9)"));
+    for (int i = 0; i < 20 && vm.Snapshot().Frames.Length < 2; i++)
+        vm.Step();
+    var paused = vm.Snapshot();
+    Equal(2, paused.Frames.Length);
+    Equal("f", paused.Frames[0].Name);
+    Equal("9", paused.Bindings.Single(binding => binding.Name == "n").Value);
+    Equal(10D, vm.Run());
+    Equal(true, vm.Snapshot().Finished);
+});
+Test("VM rejects unsupported syntax before executing", () =>
+    Throws<CompileException>(() => BytecodeProgram.Compile("class Example {}"), e => e.Line == 1));
+Test("VM instruction budget stops a nonterminating script", () =>
+{
+    using var vm = new VirtualMachine(BytecodeProgram.Compile("while 1 {}"));
+    Throws<KException>(() => vm.Run(20), e => e.Detail.Contains("Instruction limit"));
+    Equal(20L, vm.Steps);
 });
 
 Console.WriteLine($"{count - failures}/{count} passed");

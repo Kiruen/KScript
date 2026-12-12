@@ -57,7 +57,7 @@ internal sealed partial class LanguageSuite
             Equal(2, evaluator.ExecuteWithNone(env));
         }));
 
-        Cli("help", ["--help"], output: "kscript [file.ks | -e CODE | --check file.ks | --repl]\n");
+        Cli("help", ["--help"], output: "kscript [file.ks | -e CODE | --check file.ks | --repl]\n        --engine vm [file.ks | -e CODE] | --disassemble file.ks\n");
         Cli("bad-option", ["--bad"], exit: 2, error: "Invalid arguments");
         Cli("missing-e-argument", ["-e"], exit: 2, error: "Invalid arguments");
         Cli("inline-print", ["-e", "print(6*7)"], output: "42\n");

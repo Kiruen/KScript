@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181b1b">
+  <title>KsIDE / KScript Workbench</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="workbench.css">
+  <script src="workbench.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity"><img src="mark.svg" alt=""><strong>KsIDE</strong><span class="identity-meta">KScript Workbench</span></div>
+    <div class="actions" aria-label="Execution controls">
+      <label class="engine"><span>Engine</span><select id="engine" aria-label="Engine"><option value="vm">Bytecode VM</option><option value="ast">AST interpreter</option></select></label>
+      <button id="check" class="action" data-icon="check" title="Check syntax">Check</button>
+      <button id="run" class="action run" data-icon="play" title="Run (Ctrl+Enter)">Run</button>
+      <button id="debug" class="action" data-icon="bug" title="Start VM debugger">Debug</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <aside class="explorer" aria-label="Explorer">
+      <div class="bar explorer-title"><h2>Explorer</h2><div class="small-tools">
+        <button id="open" class="icon" data-icon="folder" title="Open .ks file" aria-label="Open .ks file"></button>
+        <button id="save" class="icon" data-icon="save" title="Download .ks file" aria-label="Download .ks file"></button>
+      </div></div>
+      <input id="file-picker" type="file" accept=".ks,text/plain" hidden>
+      <div class="explorer-body">
+        <h3>Workspace</h3>
+        <div id="workspace-file" class="file current" data-icon="code">fibonacci.ks</div>
+        <h3>Examples</h3>
+        <div id="examples" class="example-list"></div>
+      </div>
+      <div class="explorer-foot"><span class="indicator"></span> Local workspace</div>
+    </aside>
+
+    <section class="source-panel" aria-label="Editor and console">
+      <div class="bar editor-bar">
+        <div class="file-tab" id="file-tab" data-icon="code">fibonacci.ks</div>
+        <span id="saved-state" class="muted">Local draft</span>
+      </div>
+      <div id="editor" class="editor">
+        <div class="gutter"><div id="line-numbers"></div></div>
+        <div class="code-area">
+          <pre id="highlight" aria-hidden="true"><code></code></pre>
+          <textarea id="source" aria-label="KScript source" spellcheck="false" autocapitalize="off" wrap="off" maxlength="24000"></textarea>
+        </div>
+      </div>
+      <section class="console" aria-label="Console">
+        <div class="bar">
+          <div class="tabs" id="console-tabs" aria-label="Console views">
+            <button data-pane="output" aria-pressed="true" data-icon="terminal">Output</button>
+            <button data-pane="problems" aria-pressed="false" data-icon="warning">Problems <span id="problem-count">0</span></button>
+            <button data-pane="input" aria-pressed="false">Input</button>
+          </div>
+          <button id="clear" class="icon" data-icon="trash" title="Clear output" aria-label="Clear output"></button>
+        </div>
+        <div class="console-body">
+          <pre id="output" aria-live="polite"></pre>
+          <div id="problems" hidden>No problems.</div>
+          <textarea id="input" aria-label="Standard input" spellcheck="false" maxlength="16000" hidden></textarea>
+        </div>
+      </section>
+    </section>
+
+    <aside class="inspector" aria-label="Inspector">
+      <div class="bar inspector-title"><h2 data-icon="scan">Inspector</h2><span class="muted" id="inspect-state">Checking</span></div>
+      <div class="bar tabs inspect-tabs" id="inspect-tabs" aria-label="Compiler views">
+        <button data-pane="tokens" aria-pressed="false">Tokens</button>
+        <button data-pane="ast" aria-pressed="false">AST</button>
+        <button data-pane="bytecode" aria-pressed="true">Bytecode</button>
+        <button data-pane="vm" aria-pressed="false">VM state</button>
+      </div>
+      <div class="inspector-body" id="inspection"></div>
+      <div class="debugbar" aria-label="Debug controls">
+        <button id="continue" class="action" data-icon="continue" title="Continue to breakpoint" disabled>Continue</button>
+        <button id="step" class="action" data-icon="step" title="Step one instruction (F10)" disabled>Step</button>
+        <button id="stop" class="icon" data-icon="stop" title="Stop debugging" aria-label="Stop debugging" disabled></button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status" role="status"><i class="indicator"></i><span>Ready</span></span>
+    <span class="status-end"><span id="cursor">Ln 1, Col 1</span><span>UTF-8</span><span>KScript</span></span>
+  </footer>
+</body>
+</html>

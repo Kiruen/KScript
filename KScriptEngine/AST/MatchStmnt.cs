@@ -38,13 +38,7 @@ namespace KScript.AST
                     {
                         var mcase = expr.Evaluate(env);
                         //自动分析、匹配范围
-                        if ((sample is double && mcase is KRange && 
-                            (mcase as KRange).Contains((double)sample))
-                           || sample.Equals(mcase))
-                        {
-                            return block.Evaluate(env);
-                        }
-                        else if (mcase is KRegex && (mcase as KRegex).Test(sample.ToString()))
+                        if (Matches(sample, mcase))
                         {
                             return block.Evaluate(env);
                         }
@@ -58,6 +52,10 @@ namespace KScript.AST
             }
             return null;
         }
+
+        internal static bool Matches(object sample, object pattern) =>
+            sample is double number && pattern is KRange range && range.Contains(number) ||
+            sample.Equals(pattern) || pattern is KRegex regex && regex.Test(sample.ToString());
 
         public override string ToString()
         {

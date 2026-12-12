@@ -115,6 +115,12 @@ namespace KScript
         private List<ASTree> program;
         private ParseException syntaxError;
 
+        internal IReadOnlyList<ASTree> SyntaxTree()
+        {
+            CheckSyntax();
+            return program;
+        }
+
         public void CheckSyntax()
         {
             if (program != null)

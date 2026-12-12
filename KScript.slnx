@@ -2,4 +2,5 @@
   <Project Path="KScriptEngine/KScriptEngine.csproj" />
   <Project Path="KScript.Cli/KScript.Cli.csproj" />
   <Project Path="KScript.Tests/KScript.Tests.csproj" />
+  <Project Path="KsIDE/KsIDE.csproj" />
 </Solution>

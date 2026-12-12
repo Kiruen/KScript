@@ -50,7 +50,7 @@ namespace KScript.AST
         //    return Assign(env, Left, rValue);
         //}
 
-        protected object Compute(object left, string op, object right)
+        protected internal object Compute(object left, string op, object right)
         {
             //为什么会有无效的转换？反射得到的值到底是什么类型的？↓
             //其实是因为未进行拆箱操作,需要:obj->double->int
@@ -175,7 +175,7 @@ namespace KScript.AST
             }
         }
 
-        protected object ComputeThenAssign(string op, object right, Environment ev)
+        protected internal object ComputeThenAssign(string op, object right, Environment ev)
         {
             op = op.Substring(0, op.Length - 1);
             object result = Compute(Left.Evaluate(ev), op, right);
