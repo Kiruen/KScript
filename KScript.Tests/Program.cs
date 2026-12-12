@@ -1,6 +1,9 @@
 using KScript;
 using KScript.Runtime;
 
+if (args.Length > 0 && args[0] == "--language")
+    return LanguageSuite.Run(args[1..]);
+
 var cases = new (string Name, string Code, double Expected)[]
 {
     ("precedence", "1+2*3", 7),
