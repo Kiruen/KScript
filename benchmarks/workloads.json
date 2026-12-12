@@ -1,0 +1,9 @@
+{
+  "loop-sum": 200010000,
+  "gcd": 4464,
+  "fib": 2584,
+  "closure": 2507,
+  "list-scan": 422400,
+  "map-read": 204000,
+  "mandelbrot": 7138
+}

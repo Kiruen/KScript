@@ -1,0 +1,6013 @@
+{
+  "environment": {
+    "targetCommit": "0255afb7689fb0ff4f432571393e66a661f09d41",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "cpuIdentifier": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCpus": 12,
+    "dotnetSdk": "10.0.405",
+    "dotnetRuntimes": [
+      "Microsoft.AspNetCore.App 10.0.16",
+      "Microsoft.NETCore.App 10.0.16",
+      "Microsoft.WindowsDesktop.App 10.0.16"
+    ],
+    "python": "3.11.4",
+    "node": "v24.14.0",
+    "v8": "13.6.233.17-node.41",
+    "lua": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio"
+  },
+  "settings": {
+    "runs": 5,
+    "samplesPerRun": 5,
+    "sampleMs": 70,
+    "warmupMs": 280,
+    "coldRuns": 20,
+    "ideRuns": 20,
+    "scheduleSeed": 7411
+  },
+  "checksums": {
+    "loop-sum": 200010000,
+    "gcd": 4464,
+    "fib": 2584,
+    "closure": 2507,
+    "list-scan": 422400,
+    "map-read": 204000,
+    "mandelbrot": 7138
+  },
+  "execution": {
+    "loop-sum": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 47215800,
+              "allocatedBytes": 15521032,
+              "iterations": 2
+            },
+            {
+              "ns": 43934600,
+              "allocatedBytes": 15521032,
+              "iterations": 2
+            },
+            {
+              "ns": 24207333.333333332,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 14011960,
+              "allocatedBytes": 15521032,
+              "iterations": 5
+            },
+            {
+              "ns": 16234080,
+              "allocatedBytes": 15521032,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55242752
+        },
+        {
+          "samples": [
+            {
+              "ns": 23597500,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 21625225,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            },
+            {
+              "ns": 19287125,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            },
+            {
+              "ns": 10217557.142857144,
+              "allocatedBytes": 15521032,
+              "iterations": 7
+            },
+            {
+              "ns": 8524900,
+              "allocatedBytes": 15521032,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 55296000
+        },
+        {
+          "samples": [
+            {
+              "ns": 28253100,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 27912300,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 29108700,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 30231033.333333332,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            },
+            {
+              "ns": 26794566.666666668,
+              "allocatedBytes": 15521032,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 54943744
+        },
+        {
+          "samples": [
+            {
+              "ns": 19646150,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            },
+            {
+              "ns": 20764350,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            },
+            {
+              "ns": 14344880,
+              "allocatedBytes": 15521032,
+              "iterations": 5
+            },
+            {
+              "ns": 9420987.5,
+              "allocatedBytes": 15521032,
+              "iterations": 8
+            },
+            {
+              "ns": 7323650,
+              "allocatedBytes": 15521032,
+              "iterations": 10
+            }
+          ],
+          "peakWorkingSetBytes": 55246848
+        },
+        {
+          "samples": [
+            {
+              "ns": 54497000,
+              "allocatedBytes": 15521032,
+              "iterations": 2
+            },
+            {
+              "ns": 41666850,
+              "allocatedBytes": 15521032,
+              "iterations": 2
+            },
+            {
+              "ns": 18353625,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            },
+            {
+              "ns": 18141080,
+              "allocatedBytes": 15521032,
+              "iterations": 5
+            },
+            {
+              "ns": 20384125,
+              "allocatedBytes": 15521032,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55263232
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 37993750,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 43274150,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 44446400,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 25684966.666666668,
+              "allocatedBytes": 18081056,
+              "iterations": 3
+            },
+            {
+              "ns": 15744940,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 54898688
+        },
+        {
+          "samples": [
+            {
+              "ns": 41874500,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 39355650,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 13129700,
+              "allocatedBytes": 18081056,
+              "iterations": 6
+            },
+            {
+              "ns": 12186350,
+              "allocatedBytes": 18081056,
+              "iterations": 6
+            },
+            {
+              "ns": 12869866.666666666,
+              "allocatedBytes": 18081056,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 54792192
+        },
+        {
+          "samples": [
+            {
+              "ns": 16662700,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            },
+            {
+              "ns": 16216220,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            },
+            {
+              "ns": 15392460,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            },
+            {
+              "ns": 14438450,
+              "allocatedBytes": 18081056,
+              "iterations": 6
+            },
+            {
+              "ns": 12899633.333333334,
+              "allocatedBytes": 18081056,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 54976512
+        },
+        {
+          "samples": [
+            {
+              "ns": 28236700,
+              "allocatedBytes": 18081056,
+              "iterations": 3
+            },
+            {
+              "ns": 26575633.333333332,
+              "allocatedBytes": 18081056,
+              "iterations": 3
+            },
+            {
+              "ns": 14931860,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            },
+            {
+              "ns": 10664000,
+              "allocatedBytes": 18081056,
+              "iterations": 7
+            },
+            {
+              "ns": 9907300,
+              "allocatedBytes": 18081056,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55099392
+        },
+        {
+          "samples": [
+            {
+              "ns": 293103000,
+              "allocatedBytes": 18081056,
+              "iterations": 1
+            },
+            {
+              "ns": 36589750,
+              "allocatedBytes": 18081056,
+              "iterations": 2
+            },
+            {
+              "ns": 29406133.333333332,
+              "allocatedBytes": 18081056,
+              "iterations": 3
+            },
+            {
+              "ns": 19514375,
+              "allocatedBytes": 18081056,
+              "iterations": 4
+            },
+            {
+              "ns": 15394660,
+              "allocatedBytes": 18081056,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55115776
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 2232396.875,
+              "iterations": 32
+            },
+            {
+              "ns": 1954736.111111111,
+              "iterations": 36
+            },
+            {
+              "ns": 1797239.024390244,
+              "iterations": 41
+            },
+            {
+              "ns": 1047268.6567164179,
+              "iterations": 67
+            },
+            {
+              "ns": 1142535.4838709678,
+              "iterations": 62
+            }
+          ],
+          "peakWorkingSetBytes": 21426176
+        },
+        {
+          "samples": [
+            {
+              "ns": 516141.9117647059,
+              "iterations": 136
+            },
+            {
+              "ns": 731916.6666666666,
+              "iterations": 96
+            },
+            {
+              "ns": 724343.2989690722,
+              "iterations": 97
+            },
+            {
+              "ns": 771264.8351648352,
+              "iterations": 91
+            },
+            {
+              "ns": 596916.9491525424,
+              "iterations": 118
+            }
+          ],
+          "peakWorkingSetBytes": 21356544
+        },
+        {
+          "samples": [
+            {
+              "ns": 1066931.8181818181,
+              "iterations": 66
+            },
+            {
+              "ns": 932614.4736842106,
+              "iterations": 76
+            },
+            {
+              "ns": 926498.6842105263,
+              "iterations": 76
+            },
+            {
+              "ns": 825268.2352941176,
+              "iterations": 85
+            },
+            {
+              "ns": 1063818.1818181819,
+              "iterations": 66
+            }
+          ],
+          "peakWorkingSetBytes": 21565440
+        },
+        {
+          "samples": [
+            {
+              "ns": 683483.495145631,
+              "iterations": 103
+            },
+            {
+              "ns": 589342.8571428572,
+              "iterations": 119
+            },
+            {
+              "ns": 538687.1212121212,
+              "iterations": 132
+            },
+            {
+              "ns": 761394.5652173914,
+              "iterations": 92
+            },
+            {
+              "ns": 620300.0,
+              "iterations": 113
+            }
+          ],
+          "peakWorkingSetBytes": 21340160
+        },
+        {
+          "samples": [
+            {
+              "ns": 829154.1176470588,
+              "iterations": 85
+            },
+            {
+              "ns": 810629.8850574712,
+              "iterations": 87
+            },
+            {
+              "ns": 765266.304347826,
+              "iterations": 92
+            },
+            {
+              "ns": 709318.1818181818,
+              "iterations": 99
+            },
+            {
+              "ns": 638578.1818181818,
+              "iterations": 110
+            }
+          ],
+          "peakWorkingSetBytes": 21389312
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 7191.668378878164,
+              "iterations": 9734
+            },
+            {
+              "ns": 6806.358156717869,
+              "iterations": 10286
+            },
+            {
+              "ns": 7089.355884140165,
+              "iterations": 9874
+            },
+            {
+              "ns": 6045.388601036276,
+              "iterations": 11580
+            },
+            {
+              "ns": 5782.397158433837,
+              "iterations": 12106
+            }
+          ],
+          "peakWorkingSetBytes": 59293696
+        },
+        {
+          "samples": [
+            {
+              "ns": 9488.845215505553,
+              "iterations": 7378
+            },
+            {
+              "ns": 9719.075385256137,
+              "iterations": 7203
+            },
+            {
+              "ns": 9334.46223045376,
+              "iterations": 7559
+            },
+            {
+              "ns": 14703.92774627177,
+              "iterations": 4761
+            },
+            {
+              "ns": 15005.95927116827,
+              "iterations": 4665
+            }
+          ],
+          "peakWorkingSetBytes": 59277312
+        },
+        {
+          "samples": [
+            {
+              "ns": 7486.258154208102,
+              "iterations": 9351
+            },
+            {
+              "ns": 7622.277874564458,
+              "iterations": 9184
+            },
+            {
+              "ns": 7468.1032643482,
+              "iterations": 9374
+            },
+            {
+              "ns": 8791.749340700737,
+              "iterations": 7963
+            },
+            {
+              "ns": 9026.67956157319,
+              "iterations": 7755
+            }
+          ],
+          "peakWorkingSetBytes": 59318272
+        },
+        {
+          "samples": [
+            {
+              "ns": 8104.828065300449,
+              "iterations": 8637
+            },
+            {
+              "ns": 7051.259065269941,
+              "iterations": 9928
+            },
+            {
+              "ns": 6468.086482490991,
+              "iterations": 10823
+            },
+            {
+              "ns": 5478.836972685287,
+              "iterations": 12777
+            },
+            {
+              "ns": 5664.090945869402,
+              "iterations": 12359
+            }
+          ],
+          "peakWorkingSetBytes": 59265024
+        },
+        {
+          "samples": [
+            {
+              "ns": 6335.07692307692,
+              "iterations": 11050
+            },
+            {
+              "ns": 6296.348264076271,
+              "iterations": 11118
+            },
+            {
+              "ns": 7199.115590292064,
+              "iterations": 9724
+            },
+            {
+              "ns": 8132.632434944243,
+              "iterations": 8608
+            },
+            {
+              "ns": 6740.770341839198,
+              "iterations": 10385
+            }
+          ],
+          "peakWorkingSetBytes": 59260928
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 100282.486,
+              "iterations": 708
+            },
+            {
+              "ns": 99290.78,
+              "iterations": 705
+            },
+            {
+              "ns": 88050.314,
+              "iterations": 795
+            },
+            {
+              "ns": 93209.055,
+              "iterations": 751
+            },
+            {
+              "ns": 106446.777,
+              "iterations": 667
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 136276.392,
+              "iterations": 521
+            },
+            {
+              "ns": 121527.778,
+              "iterations": 576
+            },
+            {
+              "ns": 123674.912,
+              "iterations": 566
+            },
+            {
+              "ns": 125223.614,
+              "iterations": 559
+            },
+            {
+              "ns": 120748.299,
+              "iterations": 588
+            }
+          ],
+          "peakWorkingSetBytes": 3670016
+        },
+        {
+          "samples": [
+            {
+              "ns": 84323.04,
+              "iterations": 842
+            },
+            {
+              "ns": 82256.169,
+              "iterations": 851
+            },
+            {
+              "ns": 79908.676,
+              "iterations": 876
+            },
+            {
+              "ns": 84033.613,
+              "iterations": 833
+            },
+            {
+              "ns": 90101.523,
+              "iterations": 788
+            }
+          ],
+          "peakWorkingSetBytes": 3678208
+        },
+        {
+          "samples": [
+            {
+              "ns": 85956.416,
+              "iterations": 826
+            },
+            {
+              "ns": 92961.487,
+              "iterations": 753
+            },
+            {
+              "ns": 91264.668,
+              "iterations": 767
+            },
+            {
+              "ns": 95108.696,
+              "iterations": 736
+            },
+            {
+              "ns": 100709.22,
+              "iterations": 705
+            }
+          ],
+          "peakWorkingSetBytes": 3678208
+        },
+        {
+          "samples": [
+            {
+              "ns": 111811.024,
+              "iterations": 635
+            },
+            {
+              "ns": 129870.13,
+              "iterations": 539
+            },
+            {
+              "ns": 121107.266,
+              "iterations": 578
+            },
+            {
+              "ns": 113636.364,
+              "iterations": 616
+            },
+            {
+              "ns": 110248.447,
+              "iterations": 644
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        }
+      ]
+    },
+    "gcd": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 51707400,
+              "allocatedBytes": 11600920,
+              "iterations": 2
+            },
+            {
+              "ns": 30985400,
+              "allocatedBytes": 11600920,
+              "iterations": 3
+            },
+            {
+              "ns": 12878200,
+              "allocatedBytes": 11600920,
+              "iterations": 6
+            },
+            {
+              "ns": 8931975,
+              "allocatedBytes": 11600920,
+              "iterations": 8
+            },
+            {
+              "ns": 8651011.111111112,
+              "allocatedBytes": 11600920,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 55648256
+        },
+        {
+          "samples": [
+            {
+              "ns": 71529200,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            },
+            {
+              "ns": 57027150,
+              "allocatedBytes": 11600920,
+              "iterations": 2
+            },
+            {
+              "ns": 72267050,
+              "allocatedBytes": 11600920,
+              "iterations": 2
+            },
+            {
+              "ns": 46413600,
+              "allocatedBytes": 11600920,
+              "iterations": 2
+            },
+            {
+              "ns": 30417100,
+              "allocatedBytes": 11600920,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 55508992
+        },
+        {
+          "samples": [
+            {
+              "ns": 27555833.333333332,
+              "allocatedBytes": 11600920,
+              "iterations": 3
+            },
+            {
+              "ns": 19001725,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            },
+            {
+              "ns": 19585475,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            },
+            {
+              "ns": 20083650,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            },
+            {
+              "ns": 18579500,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55476224
+        },
+        {
+          "samples": [
+            {
+              "ns": 41135750,
+              "allocatedBytes": 11600920,
+              "iterations": 2
+            },
+            {
+              "ns": 31217566.666666668,
+              "allocatedBytes": 11600920,
+              "iterations": 3
+            },
+            {
+              "ns": 21306875,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            },
+            {
+              "ns": 19352300,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            },
+            {
+              "ns": 18311975,
+              "allocatedBytes": 11600920,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55529472
+        },
+        {
+          "samples": [
+            {
+              "ns": 181641400,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            },
+            {
+              "ns": 234848700,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            },
+            {
+              "ns": 168301700,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            },
+            {
+              "ns": 110067800,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            },
+            {
+              "ns": 177564900,
+              "allocatedBytes": 11600920,
+              "iterations": 1
+            }
+          ],
+          "peakWorkingSetBytes": 55586816
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 23705866.666666668,
+              "allocatedBytes": 12975048,
+              "iterations": 3
+            },
+            {
+              "ns": 26583133.333333332,
+              "allocatedBytes": 12975048,
+              "iterations": 3
+            },
+            {
+              "ns": 12602183.333333334,
+              "allocatedBytes": 12975048,
+              "iterations": 6
+            },
+            {
+              "ns": 6722545.454545454,
+              "allocatedBytes": 12975048,
+              "iterations": 11
+            },
+            {
+              "ns": 7081790,
+              "allocatedBytes": 12975048,
+              "iterations": 10
+            }
+          ],
+          "peakWorkingSetBytes": 55386112
+        },
+        {
+          "samples": [
+            {
+              "ns": 49451100,
+              "allocatedBytes": 12975048,
+              "iterations": 2
+            },
+            {
+              "ns": 44022800,
+              "allocatedBytes": 12975048,
+              "iterations": 2
+            },
+            {
+              "ns": 11329700,
+              "allocatedBytes": 12975048,
+              "iterations": 7
+            },
+            {
+              "ns": 9612525,
+              "allocatedBytes": 12975048,
+              "iterations": 8
+            },
+            {
+              "ns": 8955075,
+              "allocatedBytes": 12975048,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55455744
+        },
+        {
+          "samples": [
+            {
+              "ns": 57112000,
+              "allocatedBytes": 12975048,
+              "iterations": 2
+            },
+            {
+              "ns": 38232700,
+              "allocatedBytes": 12975048,
+              "iterations": 2
+            },
+            {
+              "ns": 13440800,
+              "allocatedBytes": 12975048,
+              "iterations": 6
+            },
+            {
+              "ns": 12605716.666666666,
+              "allocatedBytes": 12975048,
+              "iterations": 6
+            },
+            {
+              "ns": 11250871.42857143,
+              "allocatedBytes": 12975048,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 55377920
+        },
+        {
+          "samples": [
+            {
+              "ns": 21689575,
+              "allocatedBytes": 12975048,
+              "iterations": 4
+            },
+            {
+              "ns": 21932875,
+              "allocatedBytes": 12975048,
+              "iterations": 4
+            },
+            {
+              "ns": 9498725,
+              "allocatedBytes": 12975048,
+              "iterations": 8
+            },
+            {
+              "ns": 8282622.222222222,
+              "allocatedBytes": 12975048,
+              "iterations": 9
+            },
+            {
+              "ns": 8339066.666666667,
+              "allocatedBytes": 12975048,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 55455744
+        },
+        {
+          "samples": [
+            {
+              "ns": 26347500,
+              "allocatedBytes": 12975048,
+              "iterations": 3
+            },
+            {
+              "ns": 26772233.333333332,
+              "allocatedBytes": 12975048,
+              "iterations": 3
+            },
+            {
+              "ns": 25963633.333333332,
+              "allocatedBytes": 12975048,
+              "iterations": 3
+            },
+            {
+              "ns": 21807775,
+              "allocatedBytes": 12975048,
+              "iterations": 4
+            },
+            {
+              "ns": 19523700,
+              "allocatedBytes": 12975048,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55287808
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 528673.6842105263,
+              "iterations": 133
+            },
+            {
+              "ns": 476970.0680272109,
+              "iterations": 147
+            },
+            {
+              "ns": 468546.6666666667,
+              "iterations": 150
+            },
+            {
+              "ns": 453471.6129032258,
+              "iterations": 155
+            },
+            {
+              "ns": 453328.8461538461,
+              "iterations": 156
+            }
+          ],
+          "peakWorkingSetBytes": 21491712
+        },
+        {
+          "samples": [
+            {
+              "ns": 597622.8813559322,
+              "iterations": 118
+            },
+            {
+              "ns": 516672.79411764705,
+              "iterations": 136
+            },
+            {
+              "ns": 503742.44604316546,
+              "iterations": 139
+            },
+            {
+              "ns": 632038.3928571428,
+              "iterations": 112
+            },
+            {
+              "ns": 564587.9032258064,
+              "iterations": 124
+            }
+          ],
+          "peakWorkingSetBytes": 21372928
+        },
+        {
+          "samples": [
+            {
+              "ns": 382099.45652173914,
+              "iterations": 184
+            },
+            {
+              "ns": 500141.8439716312,
+              "iterations": 141
+            },
+            {
+              "ns": 422474.0963855422,
+              "iterations": 166
+            },
+            {
+              "ns": 519545.18518518517,
+              "iterations": 135
+            },
+            {
+              "ns": 469961.74496644293,
+              "iterations": 149
+            }
+          ],
+          "peakWorkingSetBytes": 21512192
+        },
+        {
+          "samples": [
+            {
+              "ns": 356917.2588832487,
+              "iterations": 197
+            },
+            {
+              "ns": 364255.9585492228,
+              "iterations": 193
+            },
+            {
+              "ns": 355498.4771573604,
+              "iterations": 197
+            },
+            {
+              "ns": 356765.9898477157,
+              "iterations": 197
+            },
+            {
+              "ns": 360088.2051282051,
+              "iterations": 195
+            }
+          ],
+          "peakWorkingSetBytes": 21360640
+        },
+        {
+          "samples": [
+            {
+              "ns": 635945.0450450451,
+              "iterations": 111
+            },
+            {
+              "ns": 623949.5575221239,
+              "iterations": 113
+            },
+            {
+              "ns": 560742.4,
+              "iterations": 125
+            },
+            {
+              "ns": 689820.5882352941,
+              "iterations": 102
+            },
+            {
+              "ns": 531382.5757575758,
+              "iterations": 132
+            }
+          ],
+          "peakWorkingSetBytes": 21295104
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 16200.763712103686,
+              "iterations": 4321
+            },
+            {
+              "ns": 19263.428728673647,
+              "iterations": 3634
+            },
+            {
+              "ns": 29852.862595419843,
+              "iterations": 2620
+            },
+            {
+              "ns": 18288.244514106602,
+              "iterations": 3828
+            },
+            {
+              "ns": 20292.405797101466,
+              "iterations": 3450
+            }
+          ],
+          "peakWorkingSetBytes": 59191296
+        },
+        {
+          "samples": [
+            {
+              "ns": 11476.24590163935,
+              "iterations": 6100
+            },
+            {
+              "ns": 11685.778668002004,
+              "iterations": 5991
+            },
+            {
+              "ns": 11418.023160985154,
+              "iterations": 6131
+            },
+            {
+              "ns": 10767.302368502002,
+              "iterations": 6502
+            },
+            {
+              "ns": 10610.4122461352,
+              "iterations": 6598
+            }
+          ],
+          "peakWorkingSetBytes": 59531264
+        },
+        {
+          "samples": [
+            {
+              "ns": 12014.329843830445,
+              "iterations": 5827
+            },
+            {
+              "ns": 12922.300166143628,
+              "iterations": 5417
+            },
+            {
+              "ns": 13503.356481481467,
+              "iterations": 5184
+            },
+            {
+              "ns": 12485.571606919912,
+              "iterations": 5607
+            },
+            {
+              "ns": 12821.483516483522,
+              "iterations": 5460
+            }
+          ],
+          "peakWorkingSetBytes": 59498496
+        },
+        {
+          "samples": [
+            {
+              "ns": 18189.28483656917,
+              "iterations": 4069
+            },
+            {
+              "ns": 16647.919143876337,
+              "iterations": 4205
+            },
+            {
+              "ns": 17728.48822486705,
+              "iterations": 3949
+            },
+            {
+              "ns": 13957.365411161498,
+              "iterations": 5071
+            },
+            {
+              "ns": 12761.301494713822,
+              "iterations": 5486
+            }
+          ],
+          "peakWorkingSetBytes": 59211776
+        },
+        {
+          "samples": [
+            {
+              "ns": 12879.010301692426,
+              "iterations": 5436
+            },
+            {
+              "ns": 14489.795073483741,
+              "iterations": 4831
+            },
+            {
+              "ns": 11805.210792580114,
+              "iterations": 5930
+            },
+            {
+              "ns": 12007.890222984557,
+              "iterations": 5830
+            },
+            {
+              "ns": 12853.764230627972,
+              "iterations": 5446
+            }
+          ],
+          "peakWorkingSetBytes": 59293696
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 294605.809,
+              "iterations": 241
+            },
+            {
+              "ns": 262172.285,
+              "iterations": 267
+            },
+            {
+              "ns": 305676.856,
+              "iterations": 229
+            },
+            {
+              "ns": 295358.65,
+              "iterations": 237
+            },
+            {
+              "ns": 358585.859,
+              "iterations": 198
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        },
+        {
+          "samples": [
+            {
+              "ns": 209439.528,
+              "iterations": 339
+            },
+            {
+              "ns": 189189.189,
+              "iterations": 370
+            },
+            {
+              "ns": 185676.393,
+              "iterations": 377
+            },
+            {
+              "ns": 187165.775,
+              "iterations": 374
+            },
+            {
+              "ns": 208823.529,
+              "iterations": 340
+            }
+          ],
+          "peakWorkingSetBytes": 3670016
+        },
+        {
+          "samples": [
+            {
+              "ns": 186351.706,
+              "iterations": 381
+            },
+            {
+              "ns": 198863.636,
+              "iterations": 352
+            },
+            {
+              "ns": 181347.15,
+              "iterations": 386
+            },
+            {
+              "ns": 176767.677,
+              "iterations": 396
+            },
+            {
+              "ns": 213855.422,
+              "iterations": 332
+            }
+          ],
+          "peakWorkingSetBytes": 3665920
+        },
+        {
+          "samples": [
+            {
+              "ns": 150105.708,
+              "iterations": 473
+            },
+            {
+              "ns": 171990.172,
+              "iterations": 407
+            },
+            {
+              "ns": 155902.004,
+              "iterations": 449
+            },
+            {
+              "ns": 143442.623,
+              "iterations": 488
+            },
+            {
+              "ns": 160270.88,
+              "iterations": 443
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        },
+        {
+          "samples": [
+            {
+              "ns": 277343.75,
+              "iterations": 256
+            },
+            {
+              "ns": 233333.333,
+              "iterations": 300
+            },
+            {
+              "ns": 229508.197,
+              "iterations": 305
+            },
+            {
+              "ns": 232558.14,
+              "iterations": 301
+            },
+            {
+              "ns": 187830.688,
+              "iterations": 378
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        }
+      ]
+    },
+    "fib": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 12078983.333333334,
+              "allocatedBytes": 10669432,
+              "iterations": 6
+            },
+            {
+              "ns": 10006100,
+              "allocatedBytes": 10669432,
+              "iterations": 7
+            },
+            {
+              "ns": 10027600,
+              "allocatedBytes": 10669432,
+              "iterations": 7
+            },
+            {
+              "ns": 8238044.444444444,
+              "allocatedBytes": 10669432,
+              "iterations": 9
+            },
+            {
+              "ns": 9548850,
+              "allocatedBytes": 10669432,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55271424
+        },
+        {
+          "samples": [
+            {
+              "ns": 27594933.333333332,
+              "allocatedBytes": 10669432,
+              "iterations": 3
+            },
+            {
+              "ns": 25773333.333333332,
+              "allocatedBytes": 10669432,
+              "iterations": 3
+            },
+            {
+              "ns": 24084475,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            },
+            {
+              "ns": 24195033.333333332,
+              "allocatedBytes": 10669432,
+              "iterations": 3
+            },
+            {
+              "ns": 20079925,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55250944
+        },
+        {
+          "samples": [
+            {
+              "ns": 14476960,
+              "allocatedBytes": 10669432,
+              "iterations": 5
+            },
+            {
+              "ns": 14248640,
+              "allocatedBytes": 10669432,
+              "iterations": 5
+            },
+            {
+              "ns": 11865000,
+              "allocatedBytes": 10669432,
+              "iterations": 6
+            },
+            {
+              "ns": 10233785.714285715,
+              "allocatedBytes": 10669432,
+              "iterations": 7
+            },
+            {
+              "ns": 10285200,
+              "allocatedBytes": 10669432,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 54829056
+        },
+        {
+          "samples": [
+            {
+              "ns": 16862380,
+              "allocatedBytes": 10669432,
+              "iterations": 5
+            },
+            {
+              "ns": 19412700,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            },
+            {
+              "ns": 20098200,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            },
+            {
+              "ns": 19830275,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            },
+            {
+              "ns": 19225100,
+              "allocatedBytes": 10669432,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 54820864
+        },
+        {
+          "samples": [
+            {
+              "ns": 36664900,
+              "allocatedBytes": 10669432,
+              "iterations": 2
+            },
+            {
+              "ns": 36198800,
+              "allocatedBytes": 10669432,
+              "iterations": 2
+            },
+            {
+              "ns": 39796700,
+              "allocatedBytes": 10669432,
+              "iterations": 2
+            },
+            {
+              "ns": 37762600,
+              "allocatedBytes": 10669432,
+              "iterations": 2
+            },
+            {
+              "ns": 76493000,
+              "allocatedBytes": 10669432,
+              "iterations": 1
+            }
+          ],
+          "peakWorkingSetBytes": 55164928
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 27547433.333333332,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 29556500,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 25280933.333333332,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 27680433.333333332,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 28505566.666666668,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 55271424
+        },
+        {
+          "samples": [
+            {
+              "ns": 45103500,
+              "allocatedBytes": 13980336,
+              "iterations": 2
+            },
+            {
+              "ns": 32624000,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 25003800,
+              "allocatedBytes": 13980336,
+              "iterations": 3
+            },
+            {
+              "ns": 20966850,
+              "allocatedBytes": 13980336,
+              "iterations": 4
+            },
+            {
+              "ns": 23413200,
+              "allocatedBytes": 13980336,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 54992896
+        },
+        {
+          "samples": [
+            {
+              "ns": 6172300,
+              "allocatedBytes": 13980336,
+              "iterations": 12
+            },
+            {
+              "ns": 6684345.454545454,
+              "allocatedBytes": 13980336,
+              "iterations": 11
+            },
+            {
+              "ns": 5700084.615384615,
+              "allocatedBytes": 13980336,
+              "iterations": 13
+            },
+            {
+              "ns": 5416453.846153846,
+              "allocatedBytes": 13980336,
+              "iterations": 13
+            },
+            {
+              "ns": 6453700,
+              "allocatedBytes": 13980336,
+              "iterations": 12
+            }
+          ],
+          "peakWorkingSetBytes": 55046144
+        },
+        {
+          "samples": [
+            {
+              "ns": 15378720,
+              "allocatedBytes": 13980336,
+              "iterations": 5
+            },
+            {
+              "ns": 15935560,
+              "allocatedBytes": 13980336,
+              "iterations": 5
+            },
+            {
+              "ns": 15394800,
+              "allocatedBytes": 13980336,
+              "iterations": 5
+            },
+            {
+              "ns": 14546120,
+              "allocatedBytes": 13980336,
+              "iterations": 5
+            },
+            {
+              "ns": 15563860,
+              "allocatedBytes": 13980336,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55238656
+        },
+        {
+          "samples": [
+            {
+              "ns": 5239771.428571428,
+              "allocatedBytes": 13980336,
+              "iterations": 14
+            },
+            {
+              "ns": 5464246.153846154,
+              "allocatedBytes": 13980336,
+              "iterations": 13
+            },
+            {
+              "ns": 5191371.428571428,
+              "allocatedBytes": 13980336,
+              "iterations": 14
+            },
+            {
+              "ns": 5389707.142857143,
+              "allocatedBytes": 13980336,
+              "iterations": 14
+            },
+            {
+              "ns": 6183233.333333333,
+              "allocatedBytes": 13980336,
+              "iterations": 12
+            }
+          ],
+          "peakWorkingSetBytes": 55353344
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 420120.3592814371,
+              "iterations": 167
+            },
+            {
+              "ns": 509342.7536231884,
+              "iterations": 138
+            },
+            {
+              "ns": 458900.0,
+              "iterations": 153
+            },
+            {
+              "ns": 527096.2406015038,
+              "iterations": 133
+            },
+            {
+              "ns": 457950.32679738564,
+              "iterations": 153
+            }
+          ],
+          "peakWorkingSetBytes": 21442560
+        },
+        {
+          "samples": [
+            {
+              "ns": 403194.8275862069,
+              "iterations": 174
+            },
+            {
+              "ns": 386086.8131868132,
+              "iterations": 182
+            },
+            {
+              "ns": 372780.8510638298,
+              "iterations": 188
+            },
+            {
+              "ns": 409513.45029239764,
+              "iterations": 171
+            },
+            {
+              "ns": 420866.46706586826,
+              "iterations": 167
+            }
+          ],
+          "peakWorkingSetBytes": 21438464
+        },
+        {
+          "samples": [
+            {
+              "ns": 410013.9534883721,
+              "iterations": 172
+            },
+            {
+              "ns": 452486.4516129032,
+              "iterations": 155
+            },
+            {
+              "ns": 484121.3793103448,
+              "iterations": 145
+            },
+            {
+              "ns": 363512.88659793814,
+              "iterations": 194
+            },
+            {
+              "ns": 396774.01129943505,
+              "iterations": 177
+            }
+          ],
+          "peakWorkingSetBytes": 21491712
+        },
+        {
+          "samples": [
+            {
+              "ns": 328858.4112149533,
+              "iterations": 214
+            },
+            {
+              "ns": 356954.82233502535,
+              "iterations": 197
+            },
+            {
+              "ns": 417527.38095238095,
+              "iterations": 168
+            },
+            {
+              "ns": 344325.49019607843,
+              "iterations": 204
+            },
+            {
+              "ns": 377788.17204301077,
+              "iterations": 186
+            }
+          ],
+          "peakWorkingSetBytes": 21483520
+        },
+        {
+          "samples": [
+            {
+              "ns": 411607.6023391813,
+              "iterations": 171
+            },
+            {
+              "ns": 446401.9108280255,
+              "iterations": 157
+            },
+            {
+              "ns": 463661.1842105263,
+              "iterations": 152
+            },
+            {
+              "ns": 584735.0,
+              "iterations": 120
+            },
+            {
+              "ns": 598113.4453781513,
+              "iterations": 119
+            }
+          ],
+          "peakWorkingSetBytes": 21221376
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 29377.64261744966,
+              "iterations": 2384
+            },
+            {
+              "ns": 31225.15611061552,
+              "iterations": 2242
+            },
+            {
+              "ns": 39694.55782312926,
+              "iterations": 1764
+            },
+            {
+              "ns": 34435.1205115593,
+              "iterations": 2033
+            },
+            {
+              "ns": 34449.31102362203,
+              "iterations": 2032
+            }
+          ],
+          "peakWorkingSetBytes": 59277312
+        },
+        {
+          "samples": [
+            {
+              "ns": 41251.20801414262,
+              "iterations": 1697
+            },
+            {
+              "ns": 61692.45614035089,
+              "iterations": 1140
+            },
+            {
+              "ns": 57734.4600164881,
+              "iterations": 1213
+            },
+            {
+              "ns": 41210.71218363747,
+              "iterations": 1699
+            },
+            {
+              "ns": 39306.51319483437,
+              "iterations": 1781
+            }
+          ],
+          "peakWorkingSetBytes": 59195392
+        },
+        {
+          "samples": [
+            {
+              "ns": 36460.46875000002,
+              "iterations": 1920
+            },
+            {
+              "ns": 36117.895822588966,
+              "iterations": 1939
+            },
+            {
+              "ns": 39395.66685424873,
+              "iterations": 1777
+            },
+            {
+              "ns": 33274.00190114064,
+              "iterations": 2104
+            },
+            {
+              "ns": 37337.8133333333,
+              "iterations": 1875
+            }
+          ],
+          "peakWorkingSetBytes": 59265024
+        },
+        {
+          "samples": [
+            {
+              "ns": 35401.213346814984,
+              "iterations": 1978
+            },
+            {
+              "ns": 46098.75776397515,
+              "iterations": 1771
+            },
+            {
+              "ns": 39889.6866096866,
+              "iterations": 1755
+            },
+            {
+              "ns": 38599.779492833506,
+              "iterations": 1814
+            },
+            {
+              "ns": 42309.486404833835,
+              "iterations": 1655
+            }
+          ],
+          "peakWorkingSetBytes": 59248640
+        },
+        {
+          "samples": [
+            {
+              "ns": 74549.02363823229,
+              "iterations": 973
+            },
+            {
+              "ns": 57022.068403908794,
+              "iterations": 1228
+            },
+            {
+              "ns": 51738.359201773805,
+              "iterations": 1353
+            },
+            {
+              "ns": 82165.72769953044,
+              "iterations": 852
+            },
+            {
+              "ns": 50635.21330441071,
+              "iterations": 1383
+            }
+          ],
+          "peakWorkingSetBytes": 59228160
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 214501.511,
+              "iterations": 331
+            },
+            {
+              "ns": 180878.553,
+              "iterations": 387
+            },
+            {
+              "ns": 186666.667,
+              "iterations": 375
+            },
+            {
+              "ns": 184210.526,
+              "iterations": 380
+            },
+            {
+              "ns": 217791.411,
+              "iterations": 326
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 231270.358,
+              "iterations": 307
+            },
+            {
+              "ns": 202312.139,
+              "iterations": 346
+            },
+            {
+              "ns": 233333.333,
+              "iterations": 300
+            },
+            {
+              "ns": 212121.212,
+              "iterations": 330
+            },
+            {
+              "ns": 215805.471,
+              "iterations": 329
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        },
+        {
+          "samples": [
+            {
+              "ns": 202279.202,
+              "iterations": 351
+            },
+            {
+              "ns": 208333.333,
+              "iterations": 336
+            },
+            {
+              "ns": 189701.897,
+              "iterations": 369
+            },
+            {
+              "ns": 208955.224,
+              "iterations": 335
+            },
+            {
+              "ns": 172330.097,
+              "iterations": 412
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 188328.912,
+              "iterations": 377
+            },
+            {
+              "ns": 213414.634,
+              "iterations": 328
+            },
+            {
+              "ns": 219435.737,
+              "iterations": 319
+            },
+            {
+              "ns": 209580.838,
+              "iterations": 334
+            },
+            {
+              "ns": 215805.471,
+              "iterations": 329
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        },
+        {
+          "samples": [
+            {
+              "ns": 198324.022,
+              "iterations": 358
+            },
+            {
+              "ns": 205278.592,
+              "iterations": 341
+            },
+            {
+              "ns": 212121.212,
+              "iterations": 330
+            },
+            {
+              "ns": 185676.393,
+              "iterations": 377
+            },
+            {
+              "ns": 177057.357,
+              "iterations": 401
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        }
+      ]
+    },
+    "closure": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 11323528.57142857,
+              "allocatedBytes": 4803768,
+              "iterations": 7
+            },
+            {
+              "ns": 11021114.285714285,
+              "allocatedBytes": 4803768,
+              "iterations": 7
+            },
+            {
+              "ns": 7785322.222222222,
+              "allocatedBytes": 4803768,
+              "iterations": 9
+            },
+            {
+              "ns": 8139100,
+              "allocatedBytes": 4803768,
+              "iterations": 9
+            },
+            {
+              "ns": 7934822.222222222,
+              "allocatedBytes": 4803768,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 55283712
+        },
+        {
+          "samples": [
+            {
+              "ns": 9300750,
+              "allocatedBytes": 4803768,
+              "iterations": 8
+            },
+            {
+              "ns": 9386587.5,
+              "allocatedBytes": 4803768,
+              "iterations": 8
+            },
+            {
+              "ns": 12612300,
+              "allocatedBytes": 4803768,
+              "iterations": 6
+            },
+            {
+              "ns": 12403216.666666666,
+              "allocatedBytes": 4803768,
+              "iterations": 6
+            },
+            {
+              "ns": 12219416.666666666,
+              "allocatedBytes": 4803768,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55517184
+        },
+        {
+          "samples": [
+            {
+              "ns": 13160283.333333334,
+              "allocatedBytes": 4803768,
+              "iterations": 6
+            },
+            {
+              "ns": 12200316.666666666,
+              "allocatedBytes": 4803768,
+              "iterations": 6
+            },
+            {
+              "ns": 7367350,
+              "allocatedBytes": 4803768,
+              "iterations": 10
+            },
+            {
+              "ns": 6892245.454545454,
+              "allocatedBytes": 4803768,
+              "iterations": 11
+            },
+            {
+              "ns": 7511700,
+              "allocatedBytes": 4803768,
+              "iterations": 10
+            }
+          ],
+          "peakWorkingSetBytes": 55177216
+        },
+        {
+          "samples": [
+            {
+              "ns": 11084500,
+              "allocatedBytes": 4803768,
+              "iterations": 7
+            },
+            {
+              "ns": 10862785.714285715,
+              "allocatedBytes": 4803768,
+              "iterations": 7
+            },
+            {
+              "ns": 9418462.5,
+              "allocatedBytes": 4803768,
+              "iterations": 8
+            },
+            {
+              "ns": 8548677.777777778,
+              "allocatedBytes": 4803768,
+              "iterations": 9
+            },
+            {
+              "ns": 8365522.222222222,
+              "allocatedBytes": 4803768,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 54898688
+        },
+        {
+          "samples": [
+            {
+              "ns": 18427160,
+              "allocatedBytes": 4803768,
+              "iterations": 5
+            },
+            {
+              "ns": 15774840,
+              "allocatedBytes": 4803768,
+              "iterations": 5
+            },
+            {
+              "ns": 21049875,
+              "allocatedBytes": 4803768,
+              "iterations": 4
+            },
+            {
+              "ns": 19029225,
+              "allocatedBytes": 4803768,
+              "iterations": 4
+            },
+            {
+              "ns": 10537757.142857144,
+              "allocatedBytes": 4803768,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 55451648
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 11741428.57142857,
+              "allocatedBytes": 5782904,
+              "iterations": 7
+            },
+            {
+              "ns": 12795566.666666666,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 12519683.333333334,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 12829650,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 9035937.5,
+              "allocatedBytes": 5782904,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55373824
+        },
+        {
+          "samples": [
+            {
+              "ns": 14088300,
+              "allocatedBytes": 5782904,
+              "iterations": 5
+            },
+            {
+              "ns": 14988380,
+              "allocatedBytes": 5782904,
+              "iterations": 5
+            },
+            {
+              "ns": 7020570,
+              "allocatedBytes": 5782904,
+              "iterations": 10
+            },
+            {
+              "ns": 5251571.428571428,
+              "allocatedBytes": 5782904,
+              "iterations": 14
+            },
+            {
+              "ns": 4873126.666666667,
+              "allocatedBytes": 5782904,
+              "iterations": 15
+            }
+          ],
+          "peakWorkingSetBytes": 55341056
+        },
+        {
+          "samples": [
+            {
+              "ns": 13401050,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 10712485.714285715,
+              "allocatedBytes": 5782904,
+              "iterations": 7
+            },
+            {
+              "ns": 7190080,
+              "allocatedBytes": 5782904,
+              "iterations": 10
+            },
+            {
+              "ns": 7837670,
+              "allocatedBytes": 5782904,
+              "iterations": 10
+            },
+            {
+              "ns": 8030055.555555556,
+              "allocatedBytes": 5782904,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 55234560
+        },
+        {
+          "samples": [
+            {
+              "ns": 13468550,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 12713833.333333334,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            },
+            {
+              "ns": 10784728.57142857,
+              "allocatedBytes": 5782904,
+              "iterations": 7
+            },
+            {
+              "ns": 11003900,
+              "allocatedBytes": 5782904,
+              "iterations": 7
+            },
+            {
+              "ns": 11724483.333333334,
+              "allocatedBytes": 5782904,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55218176
+        },
+        {
+          "samples": [
+            {
+              "ns": 27221133.333333332,
+              "allocatedBytes": 5782904,
+              "iterations": 3
+            },
+            {
+              "ns": 38017900,
+              "allocatedBytes": 5782904,
+              "iterations": 2
+            },
+            {
+              "ns": 17851260,
+              "allocatedBytes": 5782904,
+              "iterations": 5
+            },
+            {
+              "ns": 25377266.666666668,
+              "allocatedBytes": 5782904,
+              "iterations": 3
+            },
+            {
+              "ns": 10528675,
+              "allocatedBytes": 5782904,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55263232
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 183741.20734908138,
+              "iterations": 381
+            },
+            {
+              "ns": 234941.61073825503,
+              "iterations": 298
+            },
+            {
+              "ns": 237362.71186440677,
+              "iterations": 295
+            },
+            {
+              "ns": 270359.84555984556,
+              "iterations": 259
+            },
+            {
+              "ns": 269300.76923076925,
+              "iterations": 260
+            }
+          ],
+          "peakWorkingSetBytes": 21504000
+        },
+        {
+          "samples": [
+            {
+              "ns": 290929.8755186722,
+              "iterations": 241
+            },
+            {
+              "ns": 224701.28205128206,
+              "iterations": 312
+            },
+            {
+              "ns": 293767.7824267782,
+              "iterations": 239
+            },
+            {
+              "ns": 237944.40677966102,
+              "iterations": 295
+            },
+            {
+              "ns": 247022.18309859154,
+              "iterations": 284
+            }
+          ],
+          "peakWorkingSetBytes": 21544960
+        },
+        {
+          "samples": [
+            {
+              "ns": 138470.5533596838,
+              "iterations": 506
+            },
+            {
+              "ns": 151301.2958963283,
+              "iterations": 463
+            },
+            {
+              "ns": 173067.9012345679,
+              "iterations": 405
+            },
+            {
+              "ns": 146794.54926624737,
+              "iterations": 477
+            },
+            {
+              "ns": 139539.36381709742,
+              "iterations": 503
+            }
+          ],
+          "peakWorkingSetBytes": 21549056
+        },
+        {
+          "samples": [
+            {
+              "ns": 136653.80116959065,
+              "iterations": 513
+            },
+            {
+              "ns": 144721.69421487604,
+              "iterations": 484
+            },
+            {
+              "ns": 165196.4705882353,
+              "iterations": 425
+            },
+            {
+              "ns": 183891.07611548557,
+              "iterations": 381
+            },
+            {
+              "ns": 207433.4319526627,
+              "iterations": 338
+            }
+          ],
+          "peakWorkingSetBytes": 21499904
+        },
+        {
+          "samples": [
+            {
+              "ns": 222393.33333333334,
+              "iterations": 315
+            },
+            {
+              "ns": 174004.21836228287,
+              "iterations": 403
+            },
+            {
+              "ns": 192956.74931129476,
+              "iterations": 363
+            },
+            {
+              "ns": 205252.92397660817,
+              "iterations": 342
+            },
+            {
+              "ns": 219206.5625,
+              "iterations": 320
+            }
+          ],
+          "peakWorkingSetBytes": 21331968
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 2005.2881860891491,
+              "iterations": 34908
+            },
+            {
+              "ns": 2154.9979989532976,
+              "iterations": 32483
+            },
+            {
+              "ns": 2164.657678273239,
+              "iterations": 32338
+            },
+            {
+              "ns": 1868.993965931543,
+              "iterations": 37454
+            },
+            {
+              "ns": 1822.2230899388271,
+              "iterations": 38415
+            }
+          ],
+          "peakWorkingSetBytes": 61181952
+        },
+        {
+          "samples": [
+            {
+              "ns": 2067.888688665033,
+              "iterations": 33851
+            },
+            {
+              "ns": 2125.3241035917054,
+              "iterations": 32937
+            },
+            {
+              "ns": 2094.5094401723472,
+              "iterations": 33421
+            },
+            {
+              "ns": 1829.4375914697873,
+              "iterations": 38264
+            },
+            {
+              "ns": 1840.2050473186116,
+              "iterations": 38040
+            }
+          ],
+          "peakWorkingSetBytes": 61054976
+        },
+        {
+          "samples": [
+            {
+              "ns": 2136.5034794286416,
+              "iterations": 32764
+            },
+            {
+              "ns": 2262.753337427675,
+              "iterations": 30937
+            },
+            {
+              "ns": 2543.603066749028,
+              "iterations": 27521
+            },
+            {
+              "ns": 2293.46373107922,
+              "iterations": 30522
+            },
+            {
+              "ns": 2380.7672686460573,
+              "iterations": 29403
+            }
+          ],
+          "peakWorkingSetBytes": 60850176
+        },
+        {
+          "samples": [
+            {
+              "ns": 1921.578961816135,
+              "iterations": 36429
+            },
+            {
+              "ns": 2069.047970915971,
+              "iterations": 33833
+            },
+            {
+              "ns": 2013.2729364394584,
+              "iterations": 34770
+            },
+            {
+              "ns": 2216.1205559249047,
+              "iterations": 31587
+            },
+            {
+              "ns": 2102.986240461455,
+              "iterations": 33286
+            }
+          ],
+          "peakWorkingSetBytes": 61083648
+        },
+        {
+          "samples": [
+            {
+              "ns": 2431.7122312154784,
+              "iterations": 28787
+            },
+            {
+              "ns": 2443.084493770285,
+              "iterations": 28653
+            },
+            {
+              "ns": 2528.404247634183,
+              "iterations": 27686
+            },
+            {
+              "ns": 2410.3298670890404,
+              "iterations": 29042
+            },
+            {
+              "ns": 2210.033465934204,
+              "iterations": 31674
+            }
+          ],
+          "peakWorkingSetBytes": 61116416
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 65740.741,
+              "iterations": 1080
+            },
+            {
+              "ns": 68426.197,
+              "iterations": 1023
+            },
+            {
+              "ns": 71794.872,
+              "iterations": 975
+            },
+            {
+              "ns": 65237.651,
+              "iterations": 1073
+            },
+            {
+              "ns": 67426.401,
+              "iterations": 1053
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 93791.281,
+              "iterations": 757
+            },
+            {
+              "ns": 88272.383,
+              "iterations": 793
+            },
+            {
+              "ns": 98591.549,
+              "iterations": 710
+            },
+            {
+              "ns": 100574.713,
+              "iterations": 696
+            },
+            {
+              "ns": 95430.108,
+              "iterations": 744
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 77173.913,
+              "iterations": 920
+            },
+            {
+              "ns": 86206.897,
+              "iterations": 812
+            },
+            {
+              "ns": 84848.485,
+              "iterations": 825
+            },
+            {
+              "ns": 83135.392,
+              "iterations": 842
+            },
+            {
+              "ns": 86165.049,
+              "iterations": 824
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 68466.731,
+              "iterations": 1037
+            },
+            {
+              "ns": 56680.162,
+              "iterations": 1235
+            },
+            {
+              "ns": 60553.633,
+              "iterations": 1156
+            },
+            {
+              "ns": 65604.499,
+              "iterations": 1067
+            },
+            {
+              "ns": 61471.861,
+              "iterations": 1155
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 59414.226,
+              "iterations": 1195
+            },
+            {
+              "ns": 61728.395,
+              "iterations": 1134
+            },
+            {
+              "ns": 66603.235,
+              "iterations": 1051
+            },
+            {
+              "ns": 81018.519,
+              "iterations": 864
+            },
+            {
+              "ns": 87116.564,
+              "iterations": 815
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        }
+      ]
+    },
+    "list-scan": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 40439100,
+              "allocatedBytes": 16133008,
+              "iterations": 2
+            },
+            {
+              "ns": 41726700,
+              "allocatedBytes": 16133008,
+              "iterations": 2
+            },
+            {
+              "ns": 19933550,
+              "allocatedBytes": 16133008,
+              "iterations": 4
+            },
+            {
+              "ns": 9738812.5,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            },
+            {
+              "ns": 9454200,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 54890496
+        },
+        {
+          "samples": [
+            {
+              "ns": 57612050,
+              "allocatedBytes": 16133008,
+              "iterations": 2
+            },
+            {
+              "ns": 41069550,
+              "allocatedBytes": 16133008,
+              "iterations": 2
+            },
+            {
+              "ns": 15455340,
+              "allocatedBytes": 16133008,
+              "iterations": 5
+            },
+            {
+              "ns": 14592020,
+              "allocatedBytes": 16133008,
+              "iterations": 5
+            },
+            {
+              "ns": 13796050,
+              "allocatedBytes": 16133008,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55246848
+        },
+        {
+          "samples": [
+            {
+              "ns": 24979033.333333332,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 25926233.333333332,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 24568533.333333332,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 12605850,
+              "allocatedBytes": 16133008,
+              "iterations": 6
+            },
+            {
+              "ns": 9753500,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55205888
+        },
+        {
+          "samples": [
+            {
+              "ns": 24055333.333333332,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 23442133.333333332,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 21427625,
+              "allocatedBytes": 16133008,
+              "iterations": 4
+            },
+            {
+              "ns": 9054012.5,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            },
+            {
+              "ns": 8790650,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55242752
+        },
+        {
+          "samples": [
+            {
+              "ns": 39304400,
+              "allocatedBytes": 16133008,
+              "iterations": 2
+            },
+            {
+              "ns": 30332100,
+              "allocatedBytes": 16133008,
+              "iterations": 3
+            },
+            {
+              "ns": 9886150,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            },
+            {
+              "ns": 9207762.5,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            },
+            {
+              "ns": 8978250,
+              "allocatedBytes": 16133008,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55304192
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 49710500,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 46742000,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 17947250,
+              "allocatedBytes": 18815360,
+              "iterations": 4
+            },
+            {
+              "ns": 11629985.714285715,
+              "allocatedBytes": 18815360,
+              "iterations": 7
+            },
+            {
+              "ns": 13909483.333333334,
+              "allocatedBytes": 18815360,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55377920
+        },
+        {
+          "samples": [
+            {
+              "ns": 52142400,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 55093300,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 54327350,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 45351850,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 12435566.666666666,
+              "allocatedBytes": 18815360,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55386112
+        },
+        {
+          "samples": [
+            {
+              "ns": 59754000,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 56618850,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 10540642.857142856,
+              "allocatedBytes": 18815360,
+              "iterations": 7
+            },
+            {
+              "ns": 11531085.714285715,
+              "allocatedBytes": 18815360,
+              "iterations": 7
+            },
+            {
+              "ns": 9758687.5,
+              "allocatedBytes": 18815360,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55377920
+        },
+        {
+          "samples": [
+            {
+              "ns": 54419600,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 15238460,
+              "allocatedBytes": 18815360,
+              "iterations": 5
+            },
+            {
+              "ns": 9281712.5,
+              "allocatedBytes": 18815360,
+              "iterations": 8
+            },
+            {
+              "ns": 10126514.285714285,
+              "allocatedBytes": 18815360,
+              "iterations": 7
+            },
+            {
+              "ns": 9897687.5,
+              "allocatedBytes": 18815360,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55287808
+        },
+        {
+          "samples": [
+            {
+              "ns": 101209200,
+              "allocatedBytes": 18815360,
+              "iterations": 1
+            },
+            {
+              "ns": 106187300,
+              "allocatedBytes": 18815360,
+              "iterations": 1
+            },
+            {
+              "ns": 35631550,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 35950100,
+              "allocatedBytes": 18815360,
+              "iterations": 2
+            },
+            {
+              "ns": 16003320,
+              "allocatedBytes": 18815360,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55193600
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 702346.0,
+              "iterations": 100
+            },
+            {
+              "ns": 746045.7446808511,
+              "iterations": 94
+            },
+            {
+              "ns": 702485.0,
+              "iterations": 100
+            },
+            {
+              "ns": 597570.3389830509,
+              "iterations": 118
+            },
+            {
+              "ns": 547954.6875,
+              "iterations": 128
+            }
+          ],
+          "peakWorkingSetBytes": 21225472
+        },
+        {
+          "samples": [
+            {
+              "ns": 939122.6666666666,
+              "iterations": 75
+            },
+            {
+              "ns": 893849.3670886076,
+              "iterations": 79
+            },
+            {
+              "ns": 929257.8947368421,
+              "iterations": 76
+            },
+            {
+              "ns": 865897.5308641975,
+              "iterations": 81
+            },
+            {
+              "ns": 861048.7804878049,
+              "iterations": 82
+            }
+          ],
+          "peakWorkingSetBytes": 21409792
+        },
+        {
+          "samples": [
+            {
+              "ns": 973376.3888888889,
+              "iterations": 72
+            },
+            {
+              "ns": 686845.0980392157,
+              "iterations": 102
+            },
+            {
+              "ns": 774443.956043956,
+              "iterations": 91
+            },
+            {
+              "ns": 724456.7010309278,
+              "iterations": 97
+            },
+            {
+              "ns": 873148.1481481482,
+              "iterations": 81
+            }
+          ],
+          "peakWorkingSetBytes": 21532672
+        },
+        {
+          "samples": [
+            {
+              "ns": 620753.0973451327,
+              "iterations": 113
+            },
+            {
+              "ns": 601385.4700854701,
+              "iterations": 117
+            },
+            {
+              "ns": 616611.4035087719,
+              "iterations": 114
+            },
+            {
+              "ns": 692854.9019607843,
+              "iterations": 102
+            },
+            {
+              "ns": 714661.224489796,
+              "iterations": 98
+            }
+          ],
+          "peakWorkingSetBytes": 21409792
+        },
+        {
+          "samples": [
+            {
+              "ns": 2042825.7142857143,
+              "iterations": 35
+            },
+            {
+              "ns": 1380229.4117647058,
+              "iterations": 51
+            },
+            {
+              "ns": 1414680.0,
+              "iterations": 50
+            },
+            {
+              "ns": 1359532.6923076923,
+              "iterations": 52
+            },
+            {
+              "ns": 1350738.4615384615,
+              "iterations": 52
+            }
+          ],
+          "peakWorkingSetBytes": 21450752
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 20534.878263420356,
+              "iterations": 3409
+            },
+            {
+              "ns": 17471.624656850516,
+              "iterations": 4007
+            },
+            {
+              "ns": 21884.932791497347,
+              "iterations": 3199
+            },
+            {
+              "ns": 18598.166843783216,
+              "iterations": 3764
+            },
+            {
+              "ns": 20171.967732641882,
+              "iterations": 3471
+            }
+          ],
+          "peakWorkingSetBytes": 60891136
+        },
+        {
+          "samples": [
+            {
+              "ns": 17240.187146023152,
+              "iterations": 4061
+            },
+            {
+              "ns": 15546.990894958919,
+              "iterations": 4503
+            },
+            {
+              "ns": 17307.390014829467,
+              "iterations": 4046
+            },
+            {
+              "ns": 16771.37038811691,
+              "iterations": 4174
+            },
+            {
+              "ns": 14605.59148758606,
+              "iterations": 4793
+            }
+          ],
+          "peakWorkingSetBytes": 61104128
+        },
+        {
+          "samples": [
+            {
+              "ns": 14905.450287417498,
+              "iterations": 4697
+            },
+            {
+              "ns": 16007.361682670318,
+              "iterations": 4374
+            },
+            {
+              "ns": 26895.966192854376,
+              "iterations": 2603
+            },
+            {
+              "ns": 22290.130531677794,
+              "iterations": 3141
+            },
+            {
+              "ns": 21448.2536764706,
+              "iterations": 3264
+            }
+          ],
+          "peakWorkingSetBytes": 60973056
+        },
+        {
+          "samples": [
+            {
+              "ns": 16422.472437250766,
+              "iterations": 4263
+            },
+            {
+              "ns": 15523.303769401324,
+              "iterations": 4510
+            },
+            {
+              "ns": 18534.392374900723,
+              "iterations": 3777
+            },
+            {
+              "ns": 14959.615384615377,
+              "iterations": 4680
+            },
+            {
+              "ns": 16248.688790902752,
+              "iterations": 4309
+            }
+          ],
+          "peakWorkingSetBytes": 60928000
+        },
+        {
+          "samples": [
+            {
+              "ns": 25877.198817442724,
+              "iterations": 2706
+            },
+            {
+              "ns": 20680.567040756057,
+              "iterations": 3386
+            },
+            {
+              "ns": 22423.73478539397,
+              "iterations": 3122
+            },
+            {
+              "ns": 29348.113998323584,
+              "iterations": 2386
+            },
+            {
+              "ns": 24119.497071994498,
+              "iterations": 2903
+            }
+          ],
+          "peakWorkingSetBytes": 61026304
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 2114285.714,
+              "iterations": 35
+            },
+            {
+              "ns": 2151515.152,
+              "iterations": 33
+            },
+            {
+              "ns": 2000000.0,
+              "iterations": 35
+            },
+            {
+              "ns": 2354838.71,
+              "iterations": 31
+            },
+            {
+              "ns": 2413793.103,
+              "iterations": 29
+            }
+          ],
+          "peakWorkingSetBytes": 3678208
+        },
+        {
+          "samples": [
+            {
+              "ns": 1392156.863,
+              "iterations": 51
+            },
+            {
+              "ns": 1853658.537,
+              "iterations": 41
+            },
+            {
+              "ns": 3944444.444,
+              "iterations": 18
+            },
+            {
+              "ns": 1479166.667,
+              "iterations": 48
+            },
+            {
+              "ns": 1224137.931,
+              "iterations": 58
+            }
+          ],
+          "peakWorkingSetBytes": 3674112
+        },
+        {
+          "samples": [
+            {
+              "ns": 1092307.692,
+              "iterations": 65
+            },
+            {
+              "ns": 922077.922,
+              "iterations": 77
+            },
+            {
+              "ns": 972222.222,
+              "iterations": 72
+            },
+            {
+              "ns": 886075.949,
+              "iterations": 79
+            },
+            {
+              "ns": 946666.667,
+              "iterations": 75
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 771739.13,
+              "iterations": 92
+            },
+            {
+              "ns": 823529.412,
+              "iterations": 85
+            },
+            {
+              "ns": 876543.21,
+              "iterations": 81
+            },
+            {
+              "ns": 786516.854,
+              "iterations": 89
+            },
+            {
+              "ns": 922077.922,
+              "iterations": 77
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 1000000.0,
+              "iterations": 71
+            },
+            {
+              "ns": 1093750.0,
+              "iterations": 64
+            },
+            {
+              "ns": 1166666.667,
+              "iterations": 60
+            },
+            {
+              "ns": 1346153.846,
+              "iterations": 52
+            },
+            {
+              "ns": 1142857.143,
+              "iterations": 63
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        }
+      ]
+    },
+    "map-read": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 46940050,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 47618400,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 28393966.666666668,
+              "allocatedBytes": 10760144,
+              "iterations": 3
+            },
+            {
+              "ns": 12263716.666666666,
+              "allocatedBytes": 10760144,
+              "iterations": 6
+            },
+            {
+              "ns": 11515828.57142857,
+              "allocatedBytes": 10760144,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 55664640
+        },
+        {
+          "samples": [
+            {
+              "ns": 59666800,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 51285850,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 15367000,
+              "allocatedBytes": 10760144,
+              "iterations": 5
+            },
+            {
+              "ns": 9547312.5,
+              "allocatedBytes": 10760144,
+              "iterations": 8
+            },
+            {
+              "ns": 9642350,
+              "allocatedBytes": 10760144,
+              "iterations": 8
+            }
+          ],
+          "peakWorkingSetBytes": 55590912
+        },
+        {
+          "samples": [
+            {
+              "ns": 65745100,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 43113850,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 21655950,
+              "allocatedBytes": 10760144,
+              "iterations": 4
+            },
+            {
+              "ns": 17570175,
+              "allocatedBytes": 10760144,
+              "iterations": 4
+            },
+            {
+              "ns": 15453260,
+              "allocatedBytes": 10760144,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55099392
+        },
+        {
+          "samples": [
+            {
+              "ns": 42638200,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 41704200,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 27550033.333333332,
+              "allocatedBytes": 10760144,
+              "iterations": 3
+            },
+            {
+              "ns": 21992175,
+              "allocatedBytes": 10760144,
+              "iterations": 4
+            },
+            {
+              "ns": 22032475,
+              "allocatedBytes": 10760144,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55480320
+        },
+        {
+          "samples": [
+            {
+              "ns": 45848600,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 67603750,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 43292500,
+              "allocatedBytes": 10760144,
+              "iterations": 2
+            },
+            {
+              "ns": 24807833.333333332,
+              "allocatedBytes": 10760144,
+              "iterations": 3
+            },
+            {
+              "ns": 18224075,
+              "allocatedBytes": 10760144,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55496704
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 64547100,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 27601300,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 11423785.714285715,
+              "allocatedBytes": 16520208,
+              "iterations": 7
+            },
+            {
+              "ns": 13307683.333333334,
+              "allocatedBytes": 16520208,
+              "iterations": 6
+            },
+            {
+              "ns": 12232350,
+              "allocatedBytes": 16520208,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55418880
+        },
+        {
+          "samples": [
+            {
+              "ns": 59901800,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 63563950,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 25322766.666666668,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 24610500,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 20847075,
+              "allocatedBytes": 16520208,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55291904
+        },
+        {
+          "samples": [
+            {
+              "ns": 80789400,
+              "allocatedBytes": 16520208,
+              "iterations": 1
+            },
+            {
+              "ns": 70047000,
+              "allocatedBytes": 16520208,
+              "iterations": 1
+            },
+            {
+              "ns": 39405400,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 24022933.333333332,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 19393725,
+              "allocatedBytes": 16520208,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55443456
+        },
+        {
+          "samples": [
+            {
+              "ns": 35504800,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 33724166.666666664,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 30373833.333333332,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 23129000,
+              "allocatedBytes": 16520208,
+              "iterations": 4
+            },
+            {
+              "ns": 23399333.333333332,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 55357440
+        },
+        {
+          "samples": [
+            {
+              "ns": 79833300,
+              "allocatedBytes": 16520208,
+              "iterations": 1
+            },
+            {
+              "ns": 52445550,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 38856350,
+              "allocatedBytes": 16520208,
+              "iterations": 2
+            },
+            {
+              "ns": 33662333.333333336,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            },
+            {
+              "ns": 32612300,
+              "allocatedBytes": 16520208,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 55439360
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 536776.3358778626,
+              "iterations": 131
+            },
+            {
+              "ns": 575627.6422764228,
+              "iterations": 123
+            },
+            {
+              "ns": 561804.0,
+              "iterations": 125
+            },
+            {
+              "ns": 625075.8928571428,
+              "iterations": 112
+            },
+            {
+              "ns": 503736.690647482,
+              "iterations": 139
+            }
+          ],
+          "peakWorkingSetBytes": 21508096
+        },
+        {
+          "samples": [
+            {
+              "ns": 666411.320754717,
+              "iterations": 106
+            },
+            {
+              "ns": 543208.4615384615,
+              "iterations": 130
+            },
+            {
+              "ns": 541386.9230769231,
+              "iterations": 130
+            },
+            {
+              "ns": 720074.4897959183,
+              "iterations": 98
+            },
+            {
+              "ns": 797647.7272727273,
+              "iterations": 88
+            }
+          ],
+          "peakWorkingSetBytes": 21458944
+        },
+        {
+          "samples": [
+            {
+              "ns": 553394.4881889764,
+              "iterations": 127
+            },
+            {
+              "ns": 780985.5555555555,
+              "iterations": 90
+            },
+            {
+              "ns": 676546.1538461539,
+              "iterations": 104
+            },
+            {
+              "ns": 779153.3333333334,
+              "iterations": 90
+            },
+            {
+              "ns": 835207.1428571428,
+              "iterations": 84
+            }
+          ],
+          "peakWorkingSetBytes": 21225472
+        },
+        {
+          "samples": [
+            {
+              "ns": 683139.8058252428,
+              "iterations": 103
+            },
+            {
+              "ns": 581204.0983606557,
+              "iterations": 122
+            },
+            {
+              "ns": 627508.9285714285,
+              "iterations": 112
+            },
+            {
+              "ns": 566551.6129032258,
+              "iterations": 124
+            },
+            {
+              "ns": 531407.5757575758,
+              "iterations": 132
+            }
+          ],
+          "peakWorkingSetBytes": 21393408
+        },
+        {
+          "samples": [
+            {
+              "ns": 835422.619047619,
+              "iterations": 84
+            },
+            {
+              "ns": 791559.5505617978,
+              "iterations": 89
+            },
+            {
+              "ns": 800337.5,
+              "iterations": 88
+            },
+            {
+              "ns": 647181.6513761468,
+              "iterations": 109
+            },
+            {
+              "ns": 722990.7216494846,
+              "iterations": 97
+            }
+          ],
+          "peakWorkingSetBytes": 21446656
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 160374.82837528604,
+              "iterations": 437
+            },
+            {
+              "ns": 114726.67757774143,
+              "iterations": 611
+            },
+            {
+              "ns": 126935.50724637692,
+              "iterations": 552
+            },
+            {
+              "ns": 110262.10691823903,
+              "iterations": 636
+            },
+            {
+              "ns": 135045.85741811173,
+              "iterations": 519
+            }
+          ],
+          "peakWorkingSetBytes": 60936192
+        },
+        {
+          "samples": [
+            {
+              "ns": 138681.9801980198,
+              "iterations": 505
+            },
+            {
+              "ns": 138387.17948717953,
+              "iterations": 507
+            },
+            {
+              "ns": 183281.15183246086,
+              "iterations": 382
+            },
+            {
+              "ns": 118431.25000000004,
+              "iterations": 592
+            },
+            {
+              "ns": 141720.24291497984,
+              "iterations": 494
+            }
+          ],
+          "peakWorkingSetBytes": 61034496
+        },
+        {
+          "samples": [
+            {
+              "ns": 116877.796327212,
+              "iterations": 599
+            },
+            {
+              "ns": 157310.3139013454,
+              "iterations": 446
+            },
+            {
+              "ns": 169549.6368038741,
+              "iterations": 413
+            },
+            {
+              "ns": 149635.89743589735,
+              "iterations": 468
+            },
+            {
+              "ns": 144042.7983539093,
+              "iterations": 486
+            }
+          ],
+          "peakWorkingSetBytes": 60837888
+        },
+        {
+          "samples": [
+            {
+              "ns": 102735.6304985337,
+              "iterations": 682
+            },
+            {
+              "ns": 111223.6507936508,
+              "iterations": 630
+            },
+            {
+              "ns": 86321.57829839704,
+              "iterations": 811
+            },
+            {
+              "ns": 90362.45161290318,
+              "iterations": 775
+            },
+            {
+              "ns": 94336.87752355321,
+              "iterations": 743
+            }
+          ],
+          "peakWorkingSetBytes": 60841984
+        },
+        {
+          "samples": [
+            {
+              "ns": 176904.78589420655,
+              "iterations": 397
+            },
+            {
+              "ns": 179258.82352941172,
+              "iterations": 391
+            },
+            {
+              "ns": 141372.58064516124,
+              "iterations": 496
+            },
+            {
+              "ns": 168237.17026378898,
+              "iterations": 417
+            },
+            {
+              "ns": 140585.5421686748,
+              "iterations": 498
+            }
+          ],
+          "peakWorkingSetBytes": 60989440
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 202857.143,
+              "iterations": 350
+            },
+            {
+              "ns": 198863.636,
+              "iterations": 352
+            },
+            {
+              "ns": 215384.615,
+              "iterations": 325
+            },
+            {
+              "ns": 227272.727,
+              "iterations": 308
+            },
+            {
+              "ns": 202279.202,
+              "iterations": 351
+            }
+          ],
+          "peakWorkingSetBytes": 3702784
+        },
+        {
+          "samples": [
+            {
+              "ns": 202857.143,
+              "iterations": 350
+            },
+            {
+              "ns": 215384.615,
+              "iterations": 325
+            },
+            {
+              "ns": 197740.113,
+              "iterations": 354
+            },
+            {
+              "ns": 230263.158,
+              "iterations": 304
+            },
+            {
+              "ns": 215151.515,
+              "iterations": 330
+            }
+          ],
+          "peakWorkingSetBytes": 3702784
+        },
+        {
+          "samples": [
+            {
+              "ns": 205797.101,
+              "iterations": 345
+            },
+            {
+              "ns": 222929.936,
+              "iterations": 314
+            },
+            {
+              "ns": 254545.455,
+              "iterations": 275
+            },
+            {
+              "ns": 308370.044,
+              "iterations": 227
+            },
+            {
+              "ns": 234323.432,
+              "iterations": 303
+            }
+          ],
+          "peakWorkingSetBytes": 3702784
+        },
+        {
+          "samples": [
+            {
+              "ns": 256317.69,
+              "iterations": 277
+            },
+            {
+              "ns": 237288.136,
+              "iterations": 295
+            },
+            {
+              "ns": 167865.707,
+              "iterations": 417
+            },
+            {
+              "ns": 160550.459,
+              "iterations": 436
+            },
+            {
+              "ns": 169047.619,
+              "iterations": 420
+            }
+          ],
+          "peakWorkingSetBytes": 3706880
+        },
+        {
+          "samples": [
+            {
+              "ns": 410404.624,
+              "iterations": 173
+            },
+            {
+              "ns": 397727.273,
+              "iterations": 176
+            },
+            {
+              "ns": 269230.769,
+              "iterations": 260
+            },
+            {
+              "ns": 272373.541,
+              "iterations": 257
+            },
+            {
+              "ns": 263940.52,
+              "iterations": 269
+            }
+          ],
+          "peakWorkingSetBytes": 3702784
+        }
+      ]
+    },
+    "mandelbrot": {
+      "ast": [
+        {
+          "samples": [
+            {
+              "ns": 31440966.666666668,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 32225600,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 26463100,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 15130040,
+              "allocatedBytes": 15009744,
+              "iterations": 5
+            },
+            {
+              "ns": 12576483.333333334,
+              "allocatedBytes": 15009744,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55898112
+        },
+        {
+          "samples": [
+            {
+              "ns": 23221450,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            },
+            {
+              "ns": 23714700,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            },
+            {
+              "ns": 21131175,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            },
+            {
+              "ns": 12920000,
+              "allocatedBytes": 15009744,
+              "iterations": 6
+            },
+            {
+              "ns": 11828016.666666666,
+              "allocatedBytes": 15009744,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55369728
+        },
+        {
+          "samples": [
+            {
+              "ns": 28471500,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 32996600,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 18753375,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            },
+            {
+              "ns": 12805766.666666666,
+              "allocatedBytes": 15009744,
+              "iterations": 6
+            },
+            {
+              "ns": 12647783.333333334,
+              "allocatedBytes": 15009744,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55308288
+        },
+        {
+          "samples": [
+            {
+              "ns": 99525300,
+              "allocatedBytes": 15009744,
+              "iterations": 1
+            },
+            {
+              "ns": 95363000,
+              "allocatedBytes": 15009744,
+              "iterations": 1
+            },
+            {
+              "ns": 43956700,
+              "allocatedBytes": 15009744,
+              "iterations": 2
+            },
+            {
+              "ns": 22639775,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            },
+            {
+              "ns": 20394375,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55209984
+        },
+        {
+          "samples": [
+            {
+              "ns": 35071150,
+              "allocatedBytes": 15009744,
+              "iterations": 2
+            },
+            {
+              "ns": 40546400,
+              "allocatedBytes": 15009744,
+              "iterations": 2
+            },
+            {
+              "ns": 41050150,
+              "allocatedBytes": 15009744,
+              "iterations": 2
+            },
+            {
+              "ns": 25053333.333333332,
+              "allocatedBytes": 15009744,
+              "iterations": 3
+            },
+            {
+              "ns": 23617225,
+              "allocatedBytes": 15009744,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 54820864
+        }
+      ],
+      "vm": [
+        {
+          "samples": [
+            {
+              "ns": 22359775,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 21573775,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 17969500,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 16228400,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            },
+            {
+              "ns": 14465860,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55128064
+        },
+        {
+          "samples": [
+            {
+              "ns": 81398400,
+              "allocatedBytes": 16617352,
+              "iterations": 1
+            },
+            {
+              "ns": 82357500,
+              "allocatedBytes": 16617352,
+              "iterations": 1
+            },
+            {
+              "ns": 119225900,
+              "allocatedBytes": 16617352,
+              "iterations": 1
+            },
+            {
+              "ns": 19431450,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 18423800,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55119872
+        },
+        {
+          "samples": [
+            {
+              "ns": 21812850,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 21804350,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 19127250,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 15779140,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            },
+            {
+              "ns": 16565960,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 55242752
+        },
+        {
+          "samples": [
+            {
+              "ns": 17363720,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            },
+            {
+              "ns": 17131240,
+              "allocatedBytes": 16617352,
+              "iterations": 5
+            },
+            {
+              "ns": 18323425,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 13466283.333333334,
+              "allocatedBytes": 16617352,
+              "iterations": 6
+            },
+            {
+              "ns": 13537450,
+              "allocatedBytes": 16617352,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 55164928
+        },
+        {
+          "samples": [
+            {
+              "ns": 212971900,
+              "allocatedBytes": 16617352,
+              "iterations": 1
+            },
+            {
+              "ns": 139254800,
+              "allocatedBytes": 16617352,
+              "iterations": 1
+            },
+            {
+              "ns": 24500833.333333332,
+              "allocatedBytes": 16617352,
+              "iterations": 3
+            },
+            {
+              "ns": 20538575,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            },
+            {
+              "ns": 22067000,
+              "allocatedBytes": 16617352,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 55062528
+        }
+      ],
+      "python": [
+        {
+          "samples": [
+            {
+              "ns": 2134250.0,
+              "iterations": 34
+            },
+            {
+              "ns": 2544803.5714285714,
+              "iterations": 28
+            },
+            {
+              "ns": 3844605.0,
+              "iterations": 20
+            },
+            {
+              "ns": 3438423.8095238097,
+              "iterations": 21
+            },
+            {
+              "ns": 1986155.5555555555,
+              "iterations": 36
+            }
+          ],
+          "peakWorkingSetBytes": 21393408
+        },
+        {
+          "samples": [
+            {
+              "ns": 1112042.857142857,
+              "iterations": 63
+            },
+            {
+              "ns": 1058374.6268656717,
+              "iterations": 67
+            },
+            {
+              "ns": 1342358.4905660378,
+              "iterations": 53
+            },
+            {
+              "ns": 1250578.5714285714,
+              "iterations": 56
+            },
+            {
+              "ns": 1123433.3333333333,
+              "iterations": 63
+            }
+          ],
+          "peakWorkingSetBytes": 21409792
+        },
+        {
+          "samples": [
+            {
+              "ns": 1610686.3636363635,
+              "iterations": 44
+            },
+            {
+              "ns": 1512865.9574468085,
+              "iterations": 47
+            },
+            {
+              "ns": 1469547.9166666667,
+              "iterations": 48
+            },
+            {
+              "ns": 1650586.046511628,
+              "iterations": 43
+            },
+            {
+              "ns": 1631888.6363636365,
+              "iterations": 44
+            }
+          ],
+          "peakWorkingSetBytes": 21516288
+        },
+        {
+          "samples": [
+            {
+              "ns": 1368650.0,
+              "iterations": 52
+            },
+            {
+              "ns": 1407918.0,
+              "iterations": 50
+            },
+            {
+              "ns": 1667104.761904762,
+              "iterations": 42
+            },
+            {
+              "ns": 1310357.4074074074,
+              "iterations": 54
+            },
+            {
+              "ns": 1264592.857142857,
+              "iterations": 56
+            }
+          ],
+          "peakWorkingSetBytes": 21540864
+        },
+        {
+          "samples": [
+            {
+              "ns": 1708959.5238095238,
+              "iterations": 42
+            },
+            {
+              "ns": 1944955.5555555555,
+              "iterations": 36
+            },
+            {
+              "ns": 2272061.290322581,
+              "iterations": 31
+            },
+            {
+              "ns": 2500178.5714285714,
+              "iterations": 28
+            },
+            {
+              "ns": 1955455.5555555555,
+              "iterations": 36
+            }
+          ],
+          "peakWorkingSetBytes": 21377024
+        }
+      ],
+      "node": [
+        {
+          "samples": [
+            {
+              "ns": 14664.935064935065,
+              "iterations": 4774
+            },
+            {
+              "ns": 14405.308641975318,
+              "iterations": 4860
+            },
+            {
+              "ns": 14144.352394423107,
+              "iterations": 4949
+            },
+            {
+              "ns": 14292.588811759895,
+              "iterations": 4898
+            },
+            {
+              "ns": 14821.6811348719,
+              "iterations": 4723
+            }
+          ],
+          "peakWorkingSetBytes": 60616704
+        },
+        {
+          "samples": [
+            {
+              "ns": 15502.922940655453,
+              "iterations": 4516
+            },
+            {
+              "ns": 15682.414874551974,
+              "iterations": 4464
+            },
+            {
+              "ns": 17348.57496902107,
+              "iterations": 4035
+            },
+            {
+              "ns": 15766.891891891892,
+              "iterations": 4440
+            },
+            {
+              "ns": 15037.457044673545,
+              "iterations": 4656
+            }
+          ],
+          "peakWorkingSetBytes": 60489728
+        },
+        {
+          "samples": [
+            {
+              "ns": 14837.134378974142,
+              "iterations": 4718
+            },
+            {
+              "ns": 15134.306095979247,
+              "iterations": 4626
+            },
+            {
+              "ns": 14948.366431774513,
+              "iterations": 4683
+            },
+            {
+              "ns": 15032.188103929571,
+              "iterations": 4657
+            },
+            {
+              "ns": 15628.77874525564,
+              "iterations": 4479
+            }
+          ],
+          "peakWorkingSetBytes": 60215296
+        },
+        {
+          "samples": [
+            {
+              "ns": 14039.67107902126,
+              "iterations": 4986
+            },
+            {
+              "ns": 14437.698494534956,
+              "iterations": 4849
+            },
+            {
+              "ns": 15146.019039376897,
+              "iterations": 4622
+            },
+            {
+              "ns": 14682.6552013423,
+              "iterations": 4768
+            },
+            {
+              "ns": 14438.812126211578,
+              "iterations": 4849
+            }
+          ],
+          "peakWorkingSetBytes": 60321792
+        },
+        {
+          "samples": [
+            {
+              "ns": 17010.325558794946,
+              "iterations": 4116
+            },
+            {
+              "ns": 16681.558255897067,
+              "iterations": 4197
+            },
+            {
+              "ns": 18355.97797587833,
+              "iterations": 3814
+            },
+            {
+              "ns": 15899.051490514921,
+              "iterations": 4428
+            },
+            {
+              "ns": 15678.514056224887,
+              "iterations": 4482
+            }
+          ],
+          "peakWorkingSetBytes": 60375040
+        }
+      ],
+      "lua": [
+        {
+          "samples": [
+            {
+              "ns": 410404.624,
+              "iterations": 173
+            },
+            {
+              "ns": 380434.783,
+              "iterations": 184
+            },
+            {
+              "ns": 366492.147,
+              "iterations": 191
+            },
+            {
+              "ns": 376344.086,
+              "iterations": 186
+            },
+            {
+              "ns": 405714.286,
+              "iterations": 175
+            }
+          ],
+          "peakWorkingSetBytes": 3670016
+        },
+        {
+          "samples": [
+            {
+              "ns": 909090.909,
+              "iterations": 77
+            },
+            {
+              "ns": 636363.636,
+              "iterations": 110
+            },
+            {
+              "ns": 518518.519,
+              "iterations": 135
+            },
+            {
+              "ns": 601694.915,
+              "iterations": 118
+            },
+            {
+              "ns": 573770.492,
+              "iterations": 122
+            }
+          ],
+          "peakWorkingSetBytes": 3686400
+        },
+        {
+          "samples": [
+            {
+              "ns": 348039.216,
+              "iterations": 204
+            },
+            {
+              "ns": 404624.277,
+              "iterations": 173
+            },
+            {
+              "ns": 360824.742,
+              "iterations": 194
+            },
+            {
+              "ns": 368421.053,
+              "iterations": 190
+            },
+            {
+              "ns": 379679.144,
+              "iterations": 187
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 369791.667,
+              "iterations": 192
+            },
+            {
+              "ns": 353535.354,
+              "iterations": 198
+            },
+            {
+              "ns": 325581.395,
+              "iterations": 215
+            },
+            {
+              "ns": 382513.661,
+              "iterations": 183
+            },
+            {
+              "ns": 443750.0,
+              "iterations": 160
+            }
+          ],
+          "peakWorkingSetBytes": 3682304
+        },
+        {
+          "samples": [
+            {
+              "ns": 533834.586,
+              "iterations": 133
+            },
+            {
+              "ns": 560000.0,
+              "iterations": 125
+            },
+            {
+              "ns": 886075.949,
+              "iterations": 79
+            },
+            {
+              "ns": 1543478.261,
+              "iterations": 46
+            },
+            {
+              "ns": 663551.402,
+              "iterations": 107
+            }
+          ],
+          "peakWorkingSetBytes": 3670016
+        }
+      ]
+    }
+  },
+  "startupNs": {
+    "ast": [
+      794258100,
+      713418500,
+      586358700,
+      720282200,
+      1027241200,
+      657634300,
+      509998600,
+      299104300,
+      253305700,
+      324420600,
+      339616000,
+      270716300,
+      262497700,
+      245907900,
+      273808400,
+      268818600,
+      260625000,
+      236742900,
+      315330600,
+      465601900
+    ],
+    "vm": [
+      581857300,
+      565704700,
+      1170645200,
+      728238700,
+      619365300,
+      671362900,
+      430866700,
+      278202100,
+      290190700,
+      350272300,
+      375104300,
+      271286200,
+      280019700,
+      273254800,
+      258866700,
+      297985000,
+      245605000,
+      280501900,
+      447858100,
+      486317600
+    ],
+    "python": [
+      313406000,
+      256274000,
+      482203000,
+      508693600,
+      226532000,
+      315889300,
+      159679900,
+      95010100,
+      83736500,
+      95217700,
+      108496000,
+      91550300,
+      88853100,
+      102271000,
+      92653100,
+      97075000,
+      81149400,
+      79584700,
+      78121900,
+      138576200
+    ],
+    "node": [
+      125451900,
+      189048100,
+      260707100,
+      445205200,
+      225094700,
+      195940000,
+      142321400,
+      63870100,
+      67569500,
+      60210800,
+      80659900,
+      70032900,
+      63273300,
+      57526400,
+      54913300,
+      65332300,
+      66576900,
+      83485000,
+      111684700,
+      111585000
+    ],
+    "lua": [
+      18917900,
+      29793300,
+      52188000,
+      38309900,
+      37906200,
+      29017400,
+      14316100,
+      13203800,
+      11466400,
+      9661500,
+      14363800,
+      9774800,
+      11805400,
+      11267000,
+      12951300,
+      12428000,
+      10665700,
+      17504300,
+      8854000,
+      14102200
+    ]
+  },
+  "frontend": {
+    "12": {
+      "parse": [
+        {
+          "samples": [
+            {
+              "ns": 94223.01480484522,
+              "allocatedBytes": 88040,
+              "iterations": 743
+            },
+            {
+              "ns": 99811.82336182336,
+              "allocatedBytes": 88040,
+              "iterations": 702
+            },
+            {
+              "ns": 123539.40972222222,
+              "allocatedBytes": 88040,
+              "iterations": 576
+            },
+            {
+              "ns": 244819.93006993007,
+              "allocatedBytes": 88040,
+              "iterations": 286
+            },
+            {
+              "ns": 208379.7619047619,
+              "allocatedBytes": 88040,
+              "iterations": 336
+            }
+          ],
+          "peakWorkingSetBytes": 49512448
+        },
+        {
+          "samples": [
+            {
+              "ns": 355691.3705583756,
+              "allocatedBytes": 88040,
+              "iterations": 197
+            },
+            {
+              "ns": 216197.22222222222,
+              "allocatedBytes": 88040,
+              "iterations": 324
+            },
+            {
+              "ns": 162525.1655629139,
+              "allocatedBytes": 88040,
+              "iterations": 453
+            },
+            {
+              "ns": 208515.47619047618,
+              "allocatedBytes": 88040,
+              "iterations": 336
+            },
+            {
+              "ns": 208438.37209302327,
+              "allocatedBytes": 88040,
+              "iterations": 344
+            }
+          ],
+          "peakWorkingSetBytes": 49414144
+        },
+        {
+          "samples": [
+            {
+              "ns": 186788.8,
+              "allocatedBytes": 88040,
+              "iterations": 375
+            },
+            {
+              "ns": 194379.50138504154,
+              "allocatedBytes": 88040,
+              "iterations": 361
+            },
+            {
+              "ns": 221772.15189873418,
+              "allocatedBytes": 88040,
+              "iterations": 316
+            },
+            {
+              "ns": 209386.68639053253,
+              "allocatedBytes": 88040,
+              "iterations": 338
+            },
+            {
+              "ns": 328679.3427230047,
+              "allocatedBytes": 88040,
+              "iterations": 213
+            }
+          ],
+          "peakWorkingSetBytes": 49790976
+        },
+        {
+          "samples": [
+            {
+              "ns": 105141.44144144144,
+              "allocatedBytes": 88040,
+              "iterations": 666
+            },
+            {
+              "ns": 98086.13445378152,
+              "allocatedBytes": 88040,
+              "iterations": 714
+            },
+            {
+              "ns": 94012.4832214765,
+              "allocatedBytes": 88040,
+              "iterations": 745
+            },
+            {
+              "ns": 154238.5462555066,
+              "allocatedBytes": 88040,
+              "iterations": 454
+            },
+            {
+              "ns": 130172.1189591078,
+              "allocatedBytes": 88040,
+              "iterations": 538
+            }
+          ],
+          "peakWorkingSetBytes": 49577984
+        },
+        {
+          "samples": [
+            {
+              "ns": 110722.59083728278,
+              "allocatedBytes": 88040,
+              "iterations": 633
+            },
+            {
+              "ns": 101482.02898550725,
+              "allocatedBytes": 88040,
+              "iterations": 690
+            },
+            {
+              "ns": 114601.63398692811,
+              "allocatedBytes": 88040,
+              "iterations": 612
+            },
+            {
+              "ns": 284711.74089068826,
+              "allocatedBytes": 88040,
+              "iterations": 247
+            },
+            {
+              "ns": 261202.98507462686,
+              "allocatedBytes": 88040,
+              "iterations": 268
+            }
+          ],
+          "peakWorkingSetBytes": 49344512
+        }
+      ],
+      "compile": [
+        {
+          "samples": [
+            {
+              "ns": 105064.31784107946,
+              "allocatedBytes": 91432,
+              "iterations": 667
+            },
+            {
+              "ns": 100065.71428571429,
+              "allocatedBytes": 91432,
+              "iterations": 700
+            },
+            {
+              "ns": 132948.1973434535,
+              "allocatedBytes": 91432,
+              "iterations": 527
+            },
+            {
+              "ns": 143051.22448979592,
+              "allocatedBytes": 91432,
+              "iterations": 490
+            },
+            {
+              "ns": 133278.7072243346,
+              "allocatedBytes": 91432,
+              "iterations": 526
+            }
+          ],
+          "peakWorkingSetBytes": 49655808
+        },
+        {
+          "samples": [
+            {
+              "ns": 281899.2,
+              "allocatedBytes": 91432,
+              "iterations": 250
+            },
+            {
+              "ns": 310187.610619469,
+              "allocatedBytes": 91432,
+              "iterations": 226
+            },
+            {
+              "ns": 175374.06542056074,
+              "allocatedBytes": 91432,
+              "iterations": 428
+            },
+            {
+              "ns": 286620,
+              "allocatedBytes": 91432,
+              "iterations": 245
+            },
+            {
+              "ns": 590487.8787878788,
+              "allocatedBytes": 91432,
+              "iterations": 132
+            }
+          ],
+          "peakWorkingSetBytes": 49192960
+        },
+        {
+          "samples": [
+            {
+              "ns": 200534.85714285713,
+              "allocatedBytes": 91432,
+              "iterations": 350
+            },
+            {
+              "ns": 221604.43037974683,
+              "allocatedBytes": 91432,
+              "iterations": 316
+            },
+            {
+              "ns": 157199.55156950673,
+              "allocatedBytes": 91432,
+              "iterations": 446
+            },
+            {
+              "ns": 428595.75757575757,
+              "allocatedBytes": 91432,
+              "iterations": 165
+            },
+            {
+              "ns": 629034.9206349206,
+              "allocatedBytes": 91432,
+              "iterations": 126
+            }
+          ],
+          "peakWorkingSetBytes": 49639424
+        },
+        {
+          "samples": [
+            {
+              "ns": 106822.40853658537,
+              "allocatedBytes": 91432,
+              "iterations": 656
+            },
+            {
+              "ns": 103548.15361890694,
+              "allocatedBytes": 91432,
+              "iterations": 677
+            },
+            {
+              "ns": 270968.36363636365,
+              "allocatedBytes": 91432,
+              "iterations": 275
+            },
+            {
+              "ns": 189822.22222222222,
+              "allocatedBytes": 91432,
+              "iterations": 369
+            },
+            {
+              "ns": 285352.8455284553,
+              "allocatedBytes": 91432,
+              "iterations": 246
+            }
+          ],
+          "peakWorkingSetBytes": 49725440
+        },
+        {
+          "samples": [
+            {
+              "ns": 233685.90163934426,
+              "allocatedBytes": 91432,
+              "iterations": 305
+            },
+            {
+              "ns": 237563.05084745763,
+              "allocatedBytes": 91432,
+              "iterations": 295
+            },
+            {
+              "ns": 173566.08910891088,
+              "allocatedBytes": 91432,
+              "iterations": 404
+            },
+            {
+              "ns": 314295.96412556054,
+              "allocatedBytes": 91432,
+              "iterations": 223
+            },
+            {
+              "ns": 502189.5833333333,
+              "allocatedBytes": 91432,
+              "iterations": 144
+            }
+          ],
+          "peakWorkingSetBytes": 49815552
+        }
+      ]
+    },
+    "250": {
+      "parse": [
+        {
+          "samples": [
+            {
+              "ns": 14622220,
+              "allocatedBytes": 1523784,
+              "iterations": 5
+            },
+            {
+              "ns": 18866975,
+              "allocatedBytes": 1523784,
+              "iterations": 4
+            },
+            {
+              "ns": 71358300,
+              "allocatedBytes": 1523784,
+              "iterations": 2
+            },
+            {
+              "ns": 8247688.888888889,
+              "allocatedBytes": 1523784,
+              "iterations": 9
+            },
+            {
+              "ns": 10018257.142857144,
+              "allocatedBytes": 1523784,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 49688576
+        },
+        {
+          "samples": [
+            {
+              "ns": 6154791.666666667,
+              "allocatedBytes": 1523784,
+              "iterations": 12
+            },
+            {
+              "ns": 4261500,
+              "allocatedBytes": 1523784,
+              "iterations": 17
+            },
+            {
+              "ns": 5025542.857142857,
+              "allocatedBytes": 1523784,
+              "iterations": 14
+            },
+            {
+              "ns": 4217629.411764706,
+              "allocatedBytes": 1523784,
+              "iterations": 17
+            },
+            {
+              "ns": 3016150,
+              "allocatedBytes": 1523784,
+              "iterations": 24
+            }
+          ],
+          "peakWorkingSetBytes": 49991680
+        },
+        {
+          "samples": [
+            {
+              "ns": 2689137.037037037,
+              "allocatedBytes": 1523784,
+              "iterations": 27
+            },
+            {
+              "ns": 2422065.5172413792,
+              "allocatedBytes": 1523784,
+              "iterations": 29
+            },
+            {
+              "ns": 3747405.263157895,
+              "allocatedBytes": 1523784,
+              "iterations": 19
+            },
+            {
+              "ns": 4495618.75,
+              "allocatedBytes": 1523784,
+              "iterations": 16
+            },
+            {
+              "ns": 3574490,
+              "allocatedBytes": 1523784,
+              "iterations": 20
+            }
+          ],
+          "peakWorkingSetBytes": 49803264
+        },
+        {
+          "samples": [
+            {
+              "ns": 3406919.0476190476,
+              "allocatedBytes": 1523784,
+              "iterations": 21
+            },
+            {
+              "ns": 3055608.695652174,
+              "allocatedBytes": 1523784,
+              "iterations": 23
+            },
+            {
+              "ns": 3162734.782608696,
+              "allocatedBytes": 1523784,
+              "iterations": 23
+            },
+            {
+              "ns": 3515265,
+              "allocatedBytes": 1523784,
+              "iterations": 20
+            },
+            {
+              "ns": 16982540,
+              "allocatedBytes": 1523784,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 49102848
+        },
+        {
+          "samples": [
+            {
+              "ns": 2213734.375,
+              "allocatedBytes": 1523784,
+              "iterations": 32
+            },
+            {
+              "ns": 2413016.129032258,
+              "allocatedBytes": 1523784,
+              "iterations": 31
+            },
+            {
+              "ns": 3227913.6363636362,
+              "allocatedBytes": 1523784,
+              "iterations": 22
+            },
+            {
+              "ns": 2352770,
+              "allocatedBytes": 1523784,
+              "iterations": 30
+            },
+            {
+              "ns": 1630351.1627906978,
+              "allocatedBytes": 1523784,
+              "iterations": 43
+            }
+          ],
+          "peakWorkingSetBytes": 50069504
+        }
+      ],
+      "compile": [
+        {
+          "samples": [
+            {
+              "ns": 10474528.57142857,
+              "allocatedBytes": 1575128,
+              "iterations": 7
+            },
+            {
+              "ns": 12010816.666666666,
+              "allocatedBytes": 1575128,
+              "iterations": 6
+            },
+            {
+              "ns": 10323828.57142857,
+              "allocatedBytes": 1575128,
+              "iterations": 7
+            },
+            {
+              "ns": 4415993.75,
+              "allocatedBytes": 1575128,
+              "iterations": 16
+            },
+            {
+              "ns": 5419738.461538462,
+              "allocatedBytes": 1575128,
+              "iterations": 13
+            }
+          ],
+          "peakWorkingSetBytes": 49229824
+        },
+        {
+          "samples": [
+            {
+              "ns": 2953783.3333333335,
+              "allocatedBytes": 1575128,
+              "iterations": 24
+            },
+            {
+              "ns": 2365196.6666666665,
+              "allocatedBytes": 1575128,
+              "iterations": 30
+            },
+            {
+              "ns": 2379200,
+              "allocatedBytes": 1575128,
+              "iterations": 30
+            },
+            {
+              "ns": 4807033.333333333,
+              "allocatedBytes": 1575128,
+              "iterations": 15
+            },
+            {
+              "ns": 3977033.3333333335,
+              "allocatedBytes": 1575128,
+              "iterations": 18
+            }
+          ],
+          "peakWorkingSetBytes": 49967104
+        },
+        {
+          "samples": [
+            {
+              "ns": 19374550,
+              "allocatedBytes": 1575128,
+              "iterations": 4
+            },
+            {
+              "ns": 10273812.5,
+              "allocatedBytes": 1575128,
+              "iterations": 8
+            },
+            {
+              "ns": 6063900,
+              "allocatedBytes": 1575128,
+              "iterations": 12
+            },
+            {
+              "ns": 7399020,
+              "allocatedBytes": 1575128,
+              "iterations": 10
+            },
+            {
+              "ns": 8236911.111111111,
+              "allocatedBytes": 1575128,
+              "iterations": 9
+            }
+          ],
+          "peakWorkingSetBytes": 49799168
+        },
+        {
+          "samples": [
+            {
+              "ns": 4158788.2352941176,
+              "allocatedBytes": 1575128,
+              "iterations": 17
+            },
+            {
+              "ns": 10405328.57142857,
+              "allocatedBytes": 1575128,
+              "iterations": 7
+            },
+            {
+              "ns": 4287158.823529412,
+              "allocatedBytes": 1575128,
+              "iterations": 17
+            },
+            {
+              "ns": 3803289.4736842103,
+              "allocatedBytes": 1575128,
+              "iterations": 19
+            },
+            {
+              "ns": 4297135.294117647,
+              "allocatedBytes": 1575128,
+              "iterations": 17
+            }
+          ],
+          "peakWorkingSetBytes": 49967104
+        },
+        {
+          "samples": [
+            {
+              "ns": 2614522.222222222,
+              "allocatedBytes": 1575128,
+              "iterations": 27
+            },
+            {
+              "ns": 2626018.5185185187,
+              "allocatedBytes": 1575128,
+              "iterations": 27
+            },
+            {
+              "ns": 17410580,
+              "allocatedBytes": 1575128,
+              "iterations": 5
+            },
+            {
+              "ns": 8150222.222222222,
+              "allocatedBytes": 1575128,
+              "iterations": 9
+            },
+            {
+              "ns": 4990746.666666667,
+              "allocatedBytes": 1575128,
+              "iterations": 15
+            }
+          ],
+          "peakWorkingSetBytes": 50163712
+        }
+      ]
+    },
+    "1000": {
+      "parse": [
+        {
+          "samples": [
+            {
+              "ns": 11753400,
+              "allocatedBytes": 6146520,
+              "iterations": 6
+            },
+            {
+              "ns": 11842500,
+              "allocatedBytes": 6146520,
+              "iterations": 7
+            },
+            {
+              "ns": 16217500,
+              "allocatedBytes": 6146520,
+              "iterations": 6
+            },
+            {
+              "ns": 28678166.666666668,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 11967750,
+              "allocatedBytes": 6146520,
+              "iterations": 6
+            }
+          ],
+          "peakWorkingSetBytes": 50974720
+        },
+        {
+          "samples": [
+            {
+              "ns": 40759950,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 24279000,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 20611875,
+              "allocatedBytes": 6146520,
+              "iterations": 4
+            },
+            {
+              "ns": 23747600,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 44942900,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            }
+          ],
+          "peakWorkingSetBytes": 49926144
+        },
+        {
+          "samples": [
+            {
+              "ns": 43617900,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 48802600,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 20973675,
+              "allocatedBytes": 6146520,
+              "iterations": 4
+            },
+            {
+              "ns": 21296700,
+              "allocatedBytes": 6146520,
+              "iterations": 4
+            },
+            {
+              "ns": 27000033.333333332,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 50421760
+        },
+        {
+          "samples": [
+            {
+              "ns": 42934300,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 37646200,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 29485200,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 26569033.333333332,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 26461000,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 50098176
+        },
+        {
+          "samples": [
+            {
+              "ns": 78456500,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 46993650,
+              "allocatedBytes": 6146520,
+              "iterations": 2
+            },
+            {
+              "ns": 33321100,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 28874166.666666668,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            },
+            {
+              "ns": 28708933.333333332,
+              "allocatedBytes": 6146520,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 50458624
+        }
+      ],
+      "compile": [
+        {
+          "samples": [
+            {
+              "ns": 15679200,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 15904980,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 14418160,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 14981000,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 10763414.285714285,
+              "allocatedBytes": 6350216,
+              "iterations": 7
+            }
+          ],
+          "peakWorkingSetBytes": 51531776
+        },
+        {
+          "samples": [
+            {
+              "ns": 13377266.666666666,
+              "allocatedBytes": 6350216,
+              "iterations": 6
+            },
+            {
+              "ns": 13817216.666666666,
+              "allocatedBytes": 6350216,
+              "iterations": 6
+            },
+            {
+              "ns": 18783500,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 18930350,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 18560500,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            }
+          ],
+          "peakWorkingSetBytes": 51060736
+        },
+        {
+          "samples": [
+            {
+              "ns": 18690660,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 20502275,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 21473425,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 21332100,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 15245920,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 51593216
+        },
+        {
+          "samples": [
+            {
+              "ns": 28155700,
+              "allocatedBytes": 6350216,
+              "iterations": 3
+            },
+            {
+              "ns": 26407100,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 19847475,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 23858975,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 28013866.666666668,
+              "allocatedBytes": 6350216,
+              "iterations": 3
+            }
+          ],
+          "peakWorkingSetBytes": 51507200
+        },
+        {
+          "samples": [
+            {
+              "ns": 13082383.333333334,
+              "allocatedBytes": 6350216,
+              "iterations": 6
+            },
+            {
+              "ns": 12206866.666666666,
+              "allocatedBytes": 6350216,
+              "iterations": 6
+            },
+            {
+              "ns": 14475320,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            },
+            {
+              "ns": 20158700,
+              "allocatedBytes": 6350216,
+              "iterations": 4
+            },
+            {
+              "ns": 15649000,
+              "allocatedBytes": 6350216,
+              "iterations": 5
+            }
+          ],
+          "peakWorkingSetBytes": 51343360
+        }
+      ]
+    }
+  },
+  "ideNs": {
+    "inspect-example": [
+      1488839700,
+      589754700,
+      579777400,
+      760836000,
+      800476100,
+      610885900,
+      758919100,
+      610113000,
+      921789500,
+      831788000,
+      634194800,
+      528200900,
+      586532700,
+      462691100,
+      939606900,
+      707589900,
+      758979200,
+      600123900,
+      1095530700,
+      1090263400
+    ],
+    "inspect-500-lines": [
+      823981400,
+      771313300,
+      596944000,
+      537703300,
+      590015700,
+      638648000,
+      831255000,
+      1098747600,
+      956939000,
+      994691100,
+      627811200,
+      588919300,
+      539600800,
+      405800600,
+      585624700,
+      505281600,
+      657587500,
+      1253591100,
+      1026270600,
+      1069423800
+    ],
+    "run-ast": [
+      780304700,
+      810258600,
+      870180400,
+      876526900,
+      886056500,
+      735396700,
+      986711900,
+      1016272400,
+      916176500,
+      738436500,
+      798880000,
+      1123042400,
+      551522600,
+      731966800,
+      792796700,
+      656691900,
+      644411600,
+      760271300,
+      1113604900,
+      1694434400
+    ],
+    "run-vm": [
+      821444800,
+      968233600,
+      782597800,
+      764220500,
+      824223700,
+      904302900,
+      1086289300,
+      783143400,
+      1308083300,
+      1198702800,
+      768478200,
+      734382000,
+      702523200,
+      717205000,
+      665321800,
+      818117000,
+      739240600,
+      770518500,
+      851220300,
+      1022030900
+    ],
+    "debug-start": [
+      925099100,
+      635895500,
+      901317200,
+      924720900,
+      719534900,
+      624404100,
+      881135400,
+      805328700,
+      897099400,
+      943803300,
+      613046200,
+      724778500,
+      571397100,
+      600878400,
+      780498700,
+      675896600,
+      792630500,
+      835727800,
+      1139276100,
+      736641200
+    ],
+    "debug-step": [
+      8361200,
+      8263200,
+      14549500,
+      20915500,
+      9174000,
+      9399700,
+      10916500,
+      15485300,
+      11326000,
+      35586200,
+      14638000,
+      7211700,
+      9466700,
+      6203400,
+      12489500,
+      15315100,
+      15317300,
+      10282600,
+      8955200,
+      6539400
+    ]
+  }
+}
