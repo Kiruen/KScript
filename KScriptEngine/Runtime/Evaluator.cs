@@ -20,9 +20,11 @@ namespace KScript
         private Lexer lexer;
         public double TimeSpan { get; private set; }
 
-        public Evaluator(string script)
+        public Evaluator(string script) : this(new Lexer(script)) { }
+
+        internal Evaluator(Lexer lexer)
         {
-            lexer = new Lexer(script);
+            this.lexer = lexer;
             lexer.ReadAll();
         }
 

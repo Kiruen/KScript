@@ -210,6 +210,28 @@ Test("VM exposes live instruction and call frames", () =>
     Equal(10D, vm.Run());
     Equal(true, vm.Snapshot().Finished);
 });
+Test("VM and AST read built-in tuple indexes", () =>
+{
+    const string source = "tup(10,20,30)[-1]";
+    using var vm = new VirtualMachine(BytecodeProgram.Compile(source));
+    Equal(30D, Run(source));
+    Equal(30D, vm.Run());
+});
+Test("inspection preserves tokens and syntax for AST-only code", () =>
+{
+    var info = BytecodeProgram.Inspect("class Example {}");
+    Equal("class", info.Tokens[0].Text);
+    Equal(true, info.Syntax.Length > 0);
+    Equal(0, info.Bytecode.Length);
+    Equal(true, info.Error is CompileException);
+});
+Test("inspection keeps tokens when parsing fails", () =>
+{
+    var info = BytecodeProgram.Inspect("var x=)");
+    Equal(")", info.Tokens[^1].Text);
+    Equal(0, info.Syntax.Length);
+    Equal(true, info.Error is ParseException { Line: 1, Column: 7 });
+});
 Test("VM rejects unsupported syntax before executing", () =>
     Throws<CompileException>(() => BytecodeProgram.Compile("class Example {}"), e => e.Line == 1));
 Test("VM instruction budget stops a nonterminating script", () =>

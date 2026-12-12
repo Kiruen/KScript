@@ -18,6 +18,8 @@ dotnet run --project KScript.Tests -c Release --no-build -- --language $cli coll
 
 Windows、.NET 10、Release，引擎版本 `cb1f837`。共 **194/200** 项通过。函数组 18/20，集合组 16/20。词法、表达式、诊断、控制流、对象、标准库、集成程序和 CLI / REPL 八组均为 20/20。
 
+内建集合改用直接索引后，`collections/tuple-position` 和 `collections/tuple-is-immutable` 已通过。最新复测为 **196/200**。
+
 | 用例 | 预期 | 实际 |
 | --- | --- | --- |
 | `functions/main-native-name-collision` | `def read(){42} main.read()` 返回 42 | 将标准库的 `OLNativeFunc` 强制转换为 `OLFunction` 时失败 |

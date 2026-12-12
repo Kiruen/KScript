@@ -1,8 +1,8 @@
 using KScript.Bytecode;
 
-if (args is ["--worker"])
+if (args is ["--worker"] or ["--worker", "--prewarm"])
 {
-    await Worker.Run();
+    await Worker.Run(prewarm: args.Length == 2);
     return;
 }
 
@@ -13,6 +13,8 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Listen(System.Net.IPAddress.Loopback, port);
     options.Limits.MaxRequestBodySize = 350_000;
 });
+builder.Services.AddSingleton<WorkerPool>();
+builder.Services.AddHostedService(services => services.GetRequiredService<WorkerPool>());
 builder.Services.AddSingleton<DebugSession>();
 var app = builder.Build();
 
@@ -35,23 +37,21 @@ app.Use(async (context, next) =>
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.MapPost("/api/inspect", async (WorkspaceRequest request) =>
+app.MapPost("/api/inspect", async (WorkspaceRequest request, WorkerPool workers, CancellationToken cancellation) =>
 {
     if (!request.Valid) return Results.BadRequest();
-    using var worker = new WorkerProcess();
-    var result = await worker.Send(request with { Action = "inspect" });
+    var result = await workers.Send(request with { Action = "inspect" }, cancellation);
     return Results.Ok(result.Inspection ?? new Inspection([], [], [], result.Problem));
 });
-app.MapPost("/api/run", async (WorkspaceRequest request) =>
+app.MapPost("/api/run", async (WorkspaceRequest request, WorkerPool workers, CancellationToken cancellation) =>
 {
     if (!request.Valid) return Results.BadRequest();
-    using var worker = new WorkerProcess();
-    return Results.Ok(await worker.Send(request with { Action = "run" }));
+    return Results.Ok(await workers.Send(request with { Action = "run" }, cancellation));
 });
-app.MapPost("/api/debug", async (WorkspaceRequest request, DebugSession session) =>
+app.MapPost("/api/debug", async (WorkspaceRequest request, DebugSession session, CancellationToken cancellation) =>
 {
     if (!request.Valid) return Results.BadRequest();
-    return Results.Ok(await session.Send(request));
+    return Results.Ok(await session.Send(request, cancellation));
 });
 
 app.Run();

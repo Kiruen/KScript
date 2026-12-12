@@ -158,10 +158,24 @@ namespace KScript.AST
 
         public override object Evaluate(Environment env, object prefix)
         {
+            object index;
             try
             {
-                //索引值可以是任意类型的
-                object index = Index.Evaluate(env);
+                index = Index.Evaluate(env);
+            }
+            catch (Exception exc)
+            {
+                throw BadIndex(exc, LineNo);
+            }
+            return Read(prefix, index, env, LineNo);
+        }
+
+        internal static object Read(object prefix, object index, Environment env, int line)
+        {
+            try
+            {
+                if (prefix is Indexable indexed)
+                    return indexed[index];
                 if (prefix is object[])
                     return (prefix as object[])[Convert.ToInt32(index)];
                 else if (prefix is List<object>)
@@ -189,9 +203,12 @@ namespace KScript.AST
             }
             catch(Exception exc)
             {
-                throw new KException($"bad array access:\r\n{exc.Message}", LineNo);
+                throw BadIndex(exc, line);
             }
         }
+
+        private static KException BadIndex(Exception error, int line) =>
+            new($"bad array access:\r\n{error.Message}", line, error);
 
         public override string ToString()
         {

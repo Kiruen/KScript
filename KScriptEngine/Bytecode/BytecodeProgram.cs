@@ -22,6 +22,7 @@ internal readonly record struct IteratorBranch(int Slot, string Name, int End)
 internal sealed record Chunk(int Id, string Name, ParameterList Parameters, Instruction[] Code);
 public sealed record BytecodeRow(int Chunk, string Function, int Offset, string Operation, string Operand, int Line);
 public sealed record SyntaxRow(int Line, int Column, string Kind, string Text, int Depth = 0);
+public sealed record BytecodeInspection(SyntaxRow[] Tokens, SyntaxRow[] Syntax, BytecodeRow[] Bytecode, Exception Error);
 
 public sealed class BytecodeProgram
 {
@@ -49,6 +50,30 @@ public sealed class BytecodeProgram
     {
         var lexer = new Lexer(source);
         lexer.ReadAll();
+        return ReadTokens(lexer);
+    }
+
+    public static BytecodeInspection Inspect(string source)
+    {
+        SyntaxRow[] tokens = [];
+        SyntaxRow[] syntax = [];
+        try
+        {
+            var lexer = new Lexer(source);
+            var evaluator = new Evaluator(lexer);
+            tokens = ReadTokens(lexer);
+            var tree = evaluator.SyntaxTree();
+            syntax = ReadSyntax(tree);
+            return new(tokens, syntax, Compiler.Compile(tree).Disassemble(), null);
+        }
+        catch (Exception error) when (error is ParseException or CompileException)
+        {
+            return new(tokens, syntax, [], error);
+        }
+    }
+
+    private static SyntaxRow[] ReadTokens(Lexer lexer)
+    {
         var result = new List<SyntaxRow>();
         foreach (Token token in lexer)
         {
@@ -59,11 +84,13 @@ public sealed class BytecodeProgram
         return result.ToArray();
     }
 
-    public static SyntaxRow[] InspectSyntax(string source)
+    public static SyntaxRow[] InspectSyntax(string source) => ReadSyntax(new Evaluator(source).SyntaxTree());
+
+    private static SyntaxRow[] ReadSyntax(IReadOnlyList<ASTree> tree)
     {
         var result = new List<SyntaxRow>();
         var pending = new Stack<(ASTree Node, int Depth)>();
-        foreach (var node in new Evaluator(source).SyntaxTree().Reverse())
+        foreach (var node in tree.Reverse())
             pending.Push((node, 0));
         while (pending.TryPop(out var item))
         {

@@ -119,7 +119,7 @@ public sealed class VirtualMachine : IDisposable
                 case Op.Dot: stack.Push(((Dot)operand).Evaluate(frame.Env, stack.Pop())); break;
                 case Op.Index:
                     object index = stack.Pop();
-                    stack.Push(new ArrayRef([new ASTValue(index)]).Evaluate(frame.Env, stack.Pop()));
+                    stack.Push(ArrayRef.Read(stack.Pop(), index, frame.Env, line));
                     break;
                 case Op.List: stack.Push(new KList(PopItems(stack, (int)operand))); break;
                 case Op.Tuple: stack.Push(new KTuple(PopItems(stack, (int)operand))); break;
@@ -263,6 +263,8 @@ public sealed class VirtualMachine : IDisposable
 
     private static object[] PopItems(Stack<object> stack, int count)
     {
+        if (count == 0)
+            return Array.Empty<object>();
         var values = new object[count];
         for (int i = count - 1; i >= 0; i--) values[i] = stack.Pop();
         return values;

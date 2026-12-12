@@ -64,16 +64,11 @@ namespace KScript
         public object Get(string varName)
         {
             if (varName == null) return null;
-            object value = null;
-            //被修改过,可能有潜在隐患
-            //variables.TryGetValue(varName, out value);
-            if (Contains(varName))
-                value = variables[varName];
-            else if (outerEnv != null)  //value == null && outerEnv != null
-                value = outerEnv.Get(varName);
-            else
-                throw new KException("Variable: '" + varName + "' is not defined", Debugger.CurrLineNo);
-            return value;
+            if (variables.TryGetValue(varName, out object value))
+                return value;
+            if (outerEnv != null)
+                return outerEnv.Get(varName);
+            throw new KException("Variable: '" + varName + "' is not defined", Debugger.CurrLineNo);
         }
 
         public T Get<T>(string varName)
@@ -96,10 +91,7 @@ namespace KScript
 
         public void PutInside(string varName, object value)
         {
-            if (!Contains(varName))
-                variables.Add(varName, value);
-            else
-                variables[varName] = value;
+            variables[varName] = value;
         }
 
         /// <summary>

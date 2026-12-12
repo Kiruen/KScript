@@ -9,20 +9,26 @@ internal static class Worker
 {
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    internal static async Task Run()
+    internal static async Task Run(bool prewarm)
     {
         using var requests = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
         using var replies = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
         var output = new OutputBuffer();
         Console.SetOut(output);
+        if (prewarm)
+        {
+            BytecodeProgram.Inspect("0");
+            new Evaluator("0").Execute();
+        }
+        await replies.WriteLineAsync("ready");
         VirtualMachine vm = null;
         try
         {
             while (true)
             {
-                using var idle = new CancellationTokenSource(TimeSpan.FromMinutes(5));
                 string line;
-                try { line = await requests.ReadLineAsync(idle.Token); }
+                using var idle = vm == null ? null : new CancellationTokenSource(TimeSpan.FromMinutes(5));
+                try { line = await requests.ReadLineAsync(idle?.Token ?? CancellationToken.None); }
                 catch (OperationCanceledException) { return; }
                 if (line == null) return;
 
@@ -76,18 +82,9 @@ internal static class Worker
 
     private static Inspection Inspect(string source)
     {
-        SyntaxRow[] tokens = [];
-        SyntaxRow[] syntax = [];
-        try
-        {
-            tokens = BytecodeProgram.Tokens(source);
-            syntax = BytecodeProgram.InspectSyntax(source);
-            return new(tokens, syntax, BytecodeProgram.Compile(source).Disassemble(), null);
-        }
-        catch (Exception error) when (error is ParseException or CompileException)
-        {
-            return new(tokens, syntax, [], Diagnostic.From(error));
-        }
+        var result = BytecodeProgram.Inspect(source);
+        return new(result.Tokens, result.Syntax, result.Bytecode,
+            result.Error == null ? null : Diagnostic.From(result.Error));
     }
 
     private static void Continue(VirtualMachine vm, int[] breakpoints)
@@ -131,7 +128,7 @@ internal sealed class WorkerProcess : IDisposable
 {
     private readonly Process process;
 
-    internal WorkerProcess()
+    internal WorkerProcess(bool prewarm = false)
     {
         string host = Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "dotnet.exe"));
         var info = new ProcessStartInfo(host)
@@ -146,13 +143,26 @@ internal sealed class WorkerProcess : IDisposable
         };
         info.ArgumentList.Add(typeof(Worker).Assembly.Location);
         info.ArgumentList.Add("--worker");
+        if (prewarm)
+            info.ArgumentList.Add("--prewarm");
         process = Process.Start(info) ?? throw new InvalidOperationException("Could not start the KScript worker.");
         process.BeginErrorReadLine();
     }
 
-    internal async Task<WorkerReply> Send(WorkspaceRequest request)
+    internal bool IsAlive => !process.HasExited;
+
+    internal async Task WaitForReady(CancellationToken cancellation)
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        if (await process.StandardOutput.ReadLineAsync(timeout.Token) != "ready")
+            throw new IOException("The KScript worker did not become ready.");
+    }
+
+    internal async Task<WorkerReply> Send(WorkspaceRequest request, CancellationToken cancellation = default)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
         try
         {
             string json = JsonSerializer.Serialize(request, Worker.Json);
@@ -183,21 +193,22 @@ internal sealed class WorkerProcess : IDisposable
     }
 }
 
-internal sealed class DebugSession : IDisposable
+internal sealed class DebugSession(WorkerPool workers) : IDisposable
 {
     private readonly SemaphoreSlim gate = new(1);
     private WorkerProcess worker;
     private string id;
 
-    internal async Task<WorkerReply> Send(WorkspaceRequest request)
+    internal async Task<WorkerReply> Send(WorkspaceRequest request, CancellationToken cancellation)
     {
-        await gate.WaitAsync();
+        await gate.WaitAsync(cancellation);
         try
         {
             if (request.Action == "start")
             {
                 Close();
-                worker = new WorkerProcess();
+                worker = await workers.Rent(cancellation);
+                if (worker == null) return WorkerPool.Unavailable;
                 id = Guid.NewGuid().ToString("N");
             }
             else if (worker == null || request.Session != id)
@@ -208,7 +219,7 @@ internal sealed class DebugSession : IDisposable
                 return new();
             }
 
-            WorkerReply result = await worker.Send(request);
+            WorkerReply result = await worker.Send(request, cancellation);
             if (result.Problem != null || result.Snapshot?.Finished == true) Close();
             return result with { Session = id };
         }

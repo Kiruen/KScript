@@ -66,6 +66,8 @@ flowchart LR
 
 ## 性能实测
 
+最近的同机 A/B 中，KsIDE 检查示例的中位数由 **589 ms 降到 135 ms**，VM 字典读取用例的托管分配由 **15.76 MiB 降到 12.28 MiB**。[优化后同机对照](docs/performance.md#优化后同机对照)
+
 在同一台 Ryzen 5 5600G、Windows 11、.NET 10.0.16 机器上，将 KScript 的两套引擎与 CPython 3.11.4、Lua 5.5.1、Node.js 24.14.0 对照。每项工作负载在 5 个独立进程中预热并采样。各语言执行等价算法，并校验结果。
 
 | 预热后执行，ms / 次 | KScript AST | KScript VM | CPython | Lua | Node.js |
@@ -92,7 +94,7 @@ $cli = 'KScript.Cli/bin/Release/net10.0-windows/kscript.dll'
 dotnet run --project KScript.Tests -c Release -- --language $cli
 ```
 
-当前主回归套件为 **86/86**，包括 22 项 VM 用例。独立语言基线为 **194/200**，6 项失败的最小复现见[测试报告](KScript.Tests/README.md)。
+当前主回归套件为 **89/89**。独立语言套件为 **196/200**，剩余 4 项失败的最小复现见[测试报告](KScript.Tests/README.md)。
 
 ## 项目结构
 

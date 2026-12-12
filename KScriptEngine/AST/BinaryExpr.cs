@@ -260,10 +260,10 @@ namespace KScript.AST
                         {
                             (obj as List<object>)[Convert.ToInt32(index)] = rValue;
                         }
-                        //else if (obj is Indexable)
-                        //{
-                        //    (obj as Indexable)[index] = rValue;
-                        //}
+                        else if (obj is Indexable indexed)
+                        {
+                            indexed[index] = rValue;
+                        }
                         //调用索引器
                         else if (obj is KObject)
                         {
